@@ -4,7 +4,6 @@ import type { ReactSweetAlert, SweetAlert2 } from 'sweetalert2-react-content';
 import withReactContent from 'sweetalert2-react-content';
 
 import i18n from './i18n';
-import { emitter as animationsEmitter } from './animations';
 import { dialogButtonOrder } from './util';
 
 export const swalContainerWrapperId = 'swal2-container-wrapper';
@@ -13,21 +12,20 @@ let Swal: SweetAlert2;
 let toast: SweetAlert2;
 let ReactSwal: SweetAlert2 & ReactSweetAlert;
 
-function initSwal(reducedMotion = false) {
+function initSwal() {
   const commonSwalOptions: SweetAlertOptions = {
     target: `#${swalContainerWrapperId}`,
-    ...(reducedMotion && {
-      showClass: {
-        popup: '',
-        backdrop: '',
-        icon: '',
-      },
-      hideClass: {
-        popup: '',
-        backdrop: '',
-        icon: '',
-      },
-    }),
+    // No show/hide animation: popups and toasts appear and disappear in place
+    showClass: {
+      popup: '',
+      backdrop: '',
+      icon: '',
+    },
+    hideClass: {
+      popup: '',
+      backdrop: '',
+      icon: '',
+    },
     reverseButtons: dialogButtonOrder === 'ltr',
   };
 
@@ -52,8 +50,6 @@ function initSwal(reducedMotion = false) {
 
   ReactSwal = withReactContent(Swal);
 }
-
-animationsEmitter.on('reducedMotion', (reducedMotion) => initSwal(reducedMotion));
 
 initSwal();
 
