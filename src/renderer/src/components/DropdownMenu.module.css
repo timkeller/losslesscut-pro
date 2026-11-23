@@ -2,13 +2,10 @@
 	font-size: .9em;
   color: var(--gray-12);
 	min-width: 10em;
-  border: .1em solid var(--gray-3);
-	background-color: var(--gray-1);
+  border: 1px solid var(--nn-line2);
+	background-color: var(--nn-bar);
 	border-radius: var(--nn-radius);
 	padding: .2em;
-	box-shadow:
-		0px 1em 3.8em -1em rgba(22, 23, 24, 0.35),
-		0px 1em 2em -1.5em rgba(22, 23, 24, 0.2);
 	animation-duration: 400ms;
 	animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 	will-change: transform, opacity;

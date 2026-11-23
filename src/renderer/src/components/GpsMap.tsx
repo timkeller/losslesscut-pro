@@ -79,7 +79,7 @@ export default function GpsMap({ filePath, streamIndex }: {
         />
 
         {points.map((point, i) => (
-          <Marker key={point.index} position={[point.lat, point.lng]} icon={<HiOutlineMapPin color="#af0e0e" size={20} />}>
+          <Marker key={point.index} position={[point.lat, point.lng]} icon={<HiOutlineMapPin color="var(--nn-danger)" size={20} />}>
             <Popup>
               <div>Point {i + 1} / {points.length}</div>
               {point.raw}

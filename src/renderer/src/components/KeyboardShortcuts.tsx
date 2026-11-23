@@ -139,7 +139,7 @@ const CreateBinding = memo(({
   );
 });
 
-const rowStyle = { display: 'flex', alignItems: 'center', borderBottom: '1px solid rgba(0,0,0,0.1)', paddingBottom: '.2em' };
+const rowStyle = { display: 'flex', alignItems: 'center', borderBottom: '1px solid var(--nn-line)', paddingBottom: '.2em' };
 
 function WheelModifier({ text, wheelText, modifier }: { text: string, wheelText: string, modifier: ModifierKey }) {
   return (
