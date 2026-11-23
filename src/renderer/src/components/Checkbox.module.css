@@ -8,7 +8,7 @@
   width: 1em;
   height: 1em;
   border: .1em solid var(--gray-8);
-  border-radius: .2em;
+  border-radius: var(--nn-radius);
   display: flex;
   align-items: center;
   justify-content: center;

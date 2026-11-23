@@ -55,7 +55,7 @@ function ExportSheet({
                 animate={{ opacity: 1, translateX: 0 }}
                 exit={{ opacity: 0, translateX: 50 }}
                 transition={{ duration: 0.4, ease: ['easeOut'] }}
-                style={{ display: 'flex', alignItems: 'flex-end', background: 'var(--gray-2)', borderRadius: '.5em', padding: '.3em' }}
+                style={{ display: 'flex', alignItems: 'flex-end', background: 'var(--gray-2)', borderRadius: 'var(--nn-radius)', padding: '.3em' }}
               >
                 {renderBottom?.()}
               </motion.div>

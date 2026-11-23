@@ -215,7 +215,7 @@ function FileNameTemplateEditor(opts: {
           {open && (
             <motion.div
               key="1"
-              style={{ border: '.1em solid var(--gray-5)', padding: '.5em .7em', borderRadius: '.3em' }}
+              style={{ border: '1px solid var(--nn-line2)', padding: '.5em .7em', borderRadius: 'var(--nn-radius)' }}
               initial={{ opacity: 0, height: 0, marginTop: 0, marginBottom: 0 }}
               animate={{ opacity: 1, height: 'auto', marginTop: '.7em', marginBottom: '1em' }}
               exit={{ opacity: 0, height: 0, marginTop: 0, marginBottom: 0 }}

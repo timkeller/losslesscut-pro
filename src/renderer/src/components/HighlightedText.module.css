@@ -3,7 +3,7 @@
   text-decoration: underline;
   text-underline-offset: .2em;
   color: var(--gray-12);
-  border-radius: .4em;
+  border-radius: var(--nn-radius);
 }
 
 .button:focus {

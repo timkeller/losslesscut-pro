@@ -2,7 +2,7 @@
   all: unset;
   cursor: pointer;
   color: white;
-  border-radius: .3em;
+  border-radius: var(--nn-radius);
   padding-bottom: .1em;
   padding-left: .4em;
   padding-right: .4em;

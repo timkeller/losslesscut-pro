@@ -234,7 +234,7 @@ const CutTimeInput = memo(({ disabled, cutTime, setCutTime, startTimeOffset, see
 
   const style = useMemo<CSSProperties>(() => ({
     border,
-    borderRadius: 5,
+    borderRadius: 'var(--nn-radius)',
     backgroundColor: 'var(--gray-5)',
     transition: darkModeTransition,
     fontSize: 13,
@@ -354,7 +354,7 @@ function BottomBar({
     justifyContent: 'center',
     width: '2.3em',
     height: '2.3em',
-    borderRadius: '50%',
+    borderRadius: 'var(--nn-radius)',
     boxSizing: 'border-box',
   }), [playing]);
 
@@ -586,7 +586,7 @@ function BottomBar({
               ))}
             </Select>
 
-            <div ref={playbackRateRef} title={t('Playback rate')} style={{ color: 'var(--gray-11)', fontSize: '.7em', borderRadius: '.5em' }}>{playbackRate.toFixed(1)}</div>
+            <div ref={playbackRateRef} title={t('Playback rate')} style={{ color: 'var(--gray-11)', fontSize: '.7em', borderRadius: 'var(--nn-radius)' }}>{playbackRate.toFixed(1)}</div>
 
             <div style={{ whiteSpace: 'nowrap' }}>
               <IoMdSpeedometer title={t('Change FPS')} style={{ fontSize: '1.3em', verticalAlign: 'middle' }} role="button" onClick={handleChangePlaybackRateClick} />

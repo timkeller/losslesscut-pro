@@ -28,7 +28,7 @@ import getSwal from './swal';
 
 
 const buttonBaseStyle: CSSProperties = {
-  margin: '0 3px', borderRadius: 3, color: 'white', cursor: 'pointer', userSelect: 'none',
+  margin: '0 3px', borderRadius: 'var(--nn-radius)', color: 'white', cursor: 'pointer', userSelect: 'none',
 };
 
 const disabledButtonStyle = { color: 'var(--gray-10)', backgroundColor: 'var(--gray-6)' };
@@ -228,7 +228,7 @@ const Segment = memo(({
       transition: transitions.length > 0 ? transitions.join(', ') : undefined,
       background: 'var(--gray-1)',
       border: `1px solid ${isActive ? 'var(--gray-10)' : 'transparent'}`,
-      borderRadius: 5,
+      borderRadius: 'var(--nn-radius)',
       opacity: !selected && !invertCutSegments ? 0.5 : undefined,
     };
   }, [invertCutSegments, isActive, selected, sortable.isDragging, sortable.transform, sortable.transition]);
@@ -261,7 +261,7 @@ const Segment = memo(({
 
       {'name' in seg && seg.name && <span style={{ fontSize: '.75em', color: primaryTextColor, marginRight: '.3em' }}>{seg.name}</span>}
       {Object.entries(tags).map(([name, value]) => (
-        <span style={{ fontSize: '.7em', backgroundColor: 'var(--gray-5)', color: 'var(--gray-12)', borderRadius: '.4em', padding: '0 .2em', marginRight: '.1em' }} key={name}>{name}:<b>{value}</b></span>
+        <span style={{ fontSize: '.7em', backgroundColor: 'var(--gray-5)', color: 'var(--gray-12)', borderRadius: 'var(--nn-radius)', padding: '0 .2em', marginRight: '.1em' }} key={name}>{name}:<b>{value}</b></span>
       ))}
 
       {duration != null && (

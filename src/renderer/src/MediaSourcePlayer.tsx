@@ -417,7 +417,7 @@ function MediaSourcePlayer({ rotate, filePath, videoStream, audioStreams, master
 
       {loading && (
         <div style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-          <FaVideo className="loading-animation" style={{ padding: '1em', background: 'rgba(0,0,0,0.2)', borderRadius: '50%' }} />
+          <FaVideo className="loading-animation" style={{ padding: '1em', background: 'rgba(0,0,0,0.2)', borderRadius: 'var(--nn-radius)' }} />
         </div>
       )}
     </div>
