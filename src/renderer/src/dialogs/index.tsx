@@ -405,7 +405,7 @@ export async function createRandomSegments(totalDuration: number) {
 
 const MovSuggestion = ({ fileFormat }: { fileFormat: string | undefined }) => (fileFormat === 'mp4' ? <li><Trans>Change output <b>Format</b> from <b>MP4</b> to <b>MOV</b></Trans></li> : null);
 const OutputFormatSuggestion = () => <li><Trans>Select a different output <b>Format</b> (<b>matroska</b> and <b>mp4</b> support most codecs)</Trans></li>;
-const WorkingDirectorySuggestion = () => <li><Trans>Set a different <b>Working directory</b></Trans></li>;
+const OutputFolderSuggestion = () => <li><Trans>Set a different <b>Output folder</b></Trans></li>;
 const DifferentFileSuggestion = () => <li><Trans>Try with a <b>Different file</b></Trans></li>;
 const HelpSuggestion = () => <li><Trans>See <b>Help</b></Trans> menu</li>;
 const ErrorReportSuggestion = () => <li><Trans>If nothing helps, you can send an <b>Error report</b></Trans></li>;
@@ -421,7 +421,7 @@ export async function showExportFailedDialog({ fileFormat, safeOutputFileName }:
         <OutputFormatSuggestion />
         <li><Trans>Disable unnecessary <b>Tracks</b></Trans></li>
         <li><Trans>Try both <b>Normal cut</b> and <b>Keyframe cut</b></Trans></li>
-        <WorkingDirectorySuggestion />
+        <OutputFolderSuggestion />
         <DifferentFileSuggestion />
         <HelpSuggestion />
         <ErrorReportSuggestion />
@@ -442,7 +442,7 @@ export async function showConcatFailedDialog({ fileFormat }: { fileFormat: strin
         <MovSuggestion fileFormat={fileFormat} />
         <OutputFormatSuggestion />
         <li><Trans>Disable <b>merge options</b></Trans></li>
-        <WorkingDirectorySuggestion />
+        <OutputFolderSuggestion />
         <DifferentFileSuggestion />
         <HelpSuggestion />
         <ErrorReportSuggestion />

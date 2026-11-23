@@ -382,9 +382,9 @@ function SegmentList({
     }
 
     if (isOnlyMarkers) {
-      return t('Markers:');
+      return t('Markers');
     }
-    return t('Segments to export:');
+    return t('Segments');
   }
 
   const onReorderSegs = useCallback(async (index: number) => {

@@ -164,11 +164,11 @@ function Settings({
 
         {showAdvancedSettings && (
           <Row>
-            <KeyCell>{t('Store project file (.llc) in the working directory or next to loaded media file?')}</KeyCell>
+            <KeyCell>{t('Project file (.llc) location')}</KeyCell>
             <td>
               <Button disabled={!autoSaveProjectFile} onClick={toggleStoreProjectInWorkingDir}>
                 {storeProjectInWorkingDir ? <HiOutlineFolder style={{ verticalAlign: 'middle', fontSize: '1.1em', marginRight: '.3em' }} /> : <HiOutlineDocument style={{ verticalAlign: 'middle', fontSize: '1.1em', marginRight: '.3em' }} />}
-                {t(storeProjectInWorkingDir ? 'Store in working directory' : 'Store next to media file')}
+                {t(storeProjectInWorkingDir ? 'Output folder' : 'Next to media file')}
               </Button>
             </td>
           </Row>
@@ -247,7 +247,7 @@ function Settings({
             <OutDirSelector>
               <Button>
                 {customOutDir ? <HiOutlineFolder style={{ marginRight: '.3em', verticalAlign: 'middle' }} /> : <HiOutlineDocument style={{ marginRight: '.3em', verticalAlign: 'middle' }} />}
-                {t(customOutDir ? 'Custom working directory' : 'Same directory as input file')}...
+                {t(customOutDir ? 'Custom folder' : 'Same directory as input file')}...
               </Button>
             </OutDirSelector>
           </td>

@@ -2033,7 +2033,7 @@ function App() {
       await withErrorHandling(async () => {
         const newCustomOutDir = await ensureWritableOutDir({ outDir: customOutDir });
         if (newCustomOutDir == null) {
-          errorToast(i18n.t('Please select a working directory first'));
+          errorToast(i18n.t('Please select an output folder first'));
           return;
         }
         const outPath = getDownloadMediaOutPath(newCustomOutDir, `downloaded-media-${Date.now()}.mkv`);
