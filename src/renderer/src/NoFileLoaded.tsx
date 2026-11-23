@@ -34,7 +34,6 @@ const buttonStyle: CSSProperties = {
   color: 'var(--nn-ink)',
   background: 'transparent',
   border: '1px solid var(--nn-line2)',
-  outline: 'none',
 };
 
 function NoFileLoaded({ onClick }: {

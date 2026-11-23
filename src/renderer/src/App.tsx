@@ -2627,7 +2627,7 @@ function App() {
                     )}
 
                     {fullscreen && (
-                      <div style={{ position: 'absolute', bottom: 0, left: 0, height: '.1em', backgroundColor: 'var(--red-9)', width: calculateTimelinePercent(playerTime, fileDuration) }} />
+                      <div style={{ position: 'absolute', bottom: 0, left: 0, height: '.1em', backgroundColor: 'var(--nn-azure)', width: calculateTimelinePercent(playerTime, fileDuration) }} />
                     )}
                   </div>
 

@@ -6,3 +6,4 @@ export const primaryTextColor = 'var(--nn-azure)';
 export const controlsBackground = 'var(--nn-bar)';
 export const timelineBackground = 'var(--nn-panel)';
 export const darkModeTransition = 'background .5s';
+export const onAccentColor = 'var(--nn-on-accent)';

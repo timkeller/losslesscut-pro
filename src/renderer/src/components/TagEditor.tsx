@@ -174,7 +174,7 @@ function TagEditor({ existingTags = emptyObject, customTags = emptyObject, editi
     thisTagCustom: boolean,
   }) {
     const emphasized = thisTagCustom || isDeletedExisting;
-    const color = isDeletedExisting ? 'var(--red-10)' : (emphasized ? activeColor : 'var(--gray-11)');
+    const color = isDeletedExisting ? 'var(--nn-danger)' : (emphasized ? activeColor : 'var(--gray-11)');
     const displayValue = isDeletedExisting ? `<${t('deleted')}>` : (value ? String(value) : `<${t('empty')}>`);
     return (
       <span style={{ marginRight: '.5em', padding: '.3em 0', fontWeight: emphasized ? 'bold' : undefined, color }}>

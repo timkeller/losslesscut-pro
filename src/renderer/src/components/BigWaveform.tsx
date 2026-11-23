@@ -121,7 +121,7 @@ function BigWaveform({ waveforms, relevantTime, playing, fileDurationNonZero, zo
               draggable={false}
               style={{ ...style, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
             >
-              {waveform.failed ? <HiOutlineExclamationCircle color="var(--red-11)" /> : <Spinner />}
+              {waveform.failed ? <HiOutlineExclamationCircle color="var(--nn-danger)" /> : <Spinner />}
             </div>
           );
         }
@@ -137,7 +137,7 @@ function BigWaveform({ waveforms, relevantTime, playing, fileDurationNonZero, zo
         );
       })}
 
-      <div style={{ pointerEvents: 'none', position: 'absolute', height: '100%', backgroundColor: 'var(--red-11)', width: 1, left: '50%', top: 0 }} />
+      <div style={{ pointerEvents: 'none', position: 'absolute', height: '100%', backgroundColor: 'var(--nn-azure)', width: 1, left: '50%', top: 0 }} />
     </div>
   );
 }

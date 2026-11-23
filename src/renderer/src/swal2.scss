@@ -1,47 +1,42 @@
-$swal2-outline-color: var(--gray-5) !default;
-
-// see colors.ts primaryColor
+// Point sweetalert2's SCSS variables at the theme tokens. These replace its defaults at compile time.
+$swal2-outline-color: var(--nn-line2);
 $swal2-confirm-button-background-color: var(--nn-azure);
 
-$myswal-background: var(--gray-1);
-$myswal-foreground: var(--gray-12);
-$swal2-outline-color: $swal2-outline-color;
-
-$swal2-border: .1em solid $swal2-outline-color;
-$swal2-background: $myswal-background;
-$swal2-html-container-color: $myswal-foreground;
-$swal2-title-color: $myswal-foreground;
-$swal2-backdrop: rgba(0, 0, 0, .75);
+$swal2-border: 1px solid var(--nn-line2);
+$swal2-background: var(--nn-bar);
+$swal2-html-container-color: var(--nn-ink);
+$swal2-title-color: var(--nn-ink);
+$swal2-backdrop: rgba(0, 0, 0, .6);
 
 // TOAST
-$swal2-toast-background: $myswal-background;
-$swal2-toast-button-focus-box-shadow: 0 0 0 1px $swal2-background, 0 0 0 3px $swal2-outline-color;
+$swal2-toast-background: var(--nn-bar);
+$swal2-toast-button-focus-box-shadow: 0 0 0 1px var(--nn-azure);
 
-$swal2-close-button-color: var(--gray-11);
+$swal2-close-button-color: var(--nn-ink3);
 
 // FOOTER
-$swal2-footer-border-color: var(--gray-2);
-$swal2-footer-color: $myswal-background;
+$swal2-footer-border-color: var(--nn-line);
+$swal2-footer-color: var(--nn-ink2);
 
-// TIMER POGRESS BAR
-$swal2-timer-progress-bar-background: var(--gray-8);
+// TIMER PROGRESS BAR
+$swal2-timer-progress-bar-background: var(--nn-azure);
 
 // INPUT
-$swal2-input-color: $myswal-foreground;
-$swal2-input-background: var(--gray-3);
+$swal2-input-color: var(--nn-ink);
+$swal2-input-background: var(--nn-app);
 
 // VALIDATION MESSAGE
-$swal2-validation-message-background: var(--gray-3);
-$swal2-validation-message-color: $myswal-foreground;
+$swal2-validation-message-background: var(--nn-bar2);
+$swal2-validation-message-color: var(--nn-ink);
 
 // QUEUE
-$swal2-progress-step-background: var(--gray-5);
+$swal2-progress-step-background: var(--nn-line3);
 
-// COMMON VARIABLES FOR CONFIRM AND CANCEL BUTTONS
-$swal2-button-focus-box-shadow: 0 0 0 1px $swal2-background, 0 0 0 3px $swal2-outline-color;
+// CONFIRM AND CANCEL BUTTONS
+$swal2-button-focus-box-shadow: 0 0 0 1px var(--nn-azure);
 
 .swal2-textarea::placeholder {
-  color: var(--gray-8);
+  color: var(--nn-ink3);
 }
 
 // Because radix-ui Dialog uses pointer-events: none on the whole app when a dialog is open, but we still want to interact with swal2 popups (which are on top)

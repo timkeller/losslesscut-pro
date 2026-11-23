@@ -1,7 +1,7 @@
 .exportButton {
   all: unset;
   cursor: pointer;
-  color: white;
+  color: var(--nn-on-accent);
   border-radius: var(--nn-radius);
   padding-bottom: .1em;
   padding-left: .4em;
@@ -10,5 +10,5 @@
 }
 
 .exportButton:focus {
-  outline: .1em solid white;
+  outline: 1px solid var(--nn-ink);
 }

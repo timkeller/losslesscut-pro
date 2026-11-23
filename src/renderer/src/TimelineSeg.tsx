@@ -92,17 +92,19 @@ function Segment({
   const { prefersReducedMotion, springAnimation } = useUserSettings();
   const { name } = seg;
 
-  const border = useMemo(() => {
-    // Active: azure. Not exported: hollow outline in the segment colour. Exported: solid fill, no edge.
-    const edge = isActive ? 'var(--nn-azure)' : (invertCutSegments || !selected ? color.string() : 'transparent');
-    return { horizontal: `1px solid ${edge}`, vertical: `1px solid ${edge}` };
-  }, [isActive, invertCutSegments, selected, color]);
+  // Not exported: hollow outline in the segment colour, label in ink. Exported: solid fill, white label.
+  const hollow = invertCutSegments || !selected;
 
-  const backgroundColor = useMemo(() => {
-    // Solid fill, never transparency. Hollow when the segment is not exported.
-    if (invertCutSegments || !selected) return 'transparent';
-    return color.string();
-  }, [invertCutSegments, color, selected]);
+  const border = useMemo(() => {
+    // Active: 2px accent edge with a panel-coloured gap inside, so it reads against any fill
+    const edge = isActive ? 'var(--nn-azure)' : (hollow ? color.string() : 'transparent');
+    const width = isActive ? '2px' : '1px';
+    return { horizontal: `${width} solid ${edge}`, vertical: `${width} solid ${edge}` };
+  }, [isActive, hollow, color]);
+
+  // Solid fill, never transparency
+  const backgroundColor = hollow ? 'transparent' : color.string();
+  const labelColor = hollow ? 'var(--nn-ink)' : 'white';
 
   const vertBorderRadius = 'var(--nn-radius)';
 
@@ -128,8 +130,9 @@ function Segment({
       justifyContent: 'space-between',
       originX: 0,
       boxSizing: 'border-box',
-      color: 'white',
+      color: labelColor,
       overflow: 'hidden',
+      boxShadow: isActive ? 'inset 0 0 0 1px var(--nn-panel)' : undefined,
 
       borderLeft: border.vertical,
       borderTopLeftRadius: vertBorderRadius,
@@ -142,7 +145,7 @@ function Segment({
       borderTop: border.horizontal,
       borderBottom: border.horizontal,
     };
-  }, [getTimePercent, seg.end, seg.start, border]);
+  }, [getTimePercent, seg.end, seg.start, border, labelColor, isActive]);
 
   return (
     <motion.div
@@ -166,7 +169,7 @@ function Segment({
             exit={{ scale: 0 }}
             style={{ flexShrink: 1 }}
           >
-            <HiOutlineTrash style={{ display: 'block', width: '100%', minWidth: '.4em', color: 'white', marginRight: '.1em' }} />
+            <HiOutlineTrash style={{ display: 'block', width: '100%', minWidth: '.4em', marginRight: '.1em' }} />
           </motion.div>
         )}
         {!invertCutSegments && !seg.name && (
@@ -176,7 +179,7 @@ function Segment({
             exit={{ scale: 0 }}
             style={{ flexShrink: 1 }}
           >
-            <HiOutlineArrowDownTray style={{ display: 'block', width: '100%', minWidth: '.4em', color: 'white', marginRight: '.1em' }} />
+            <HiOutlineArrowDownTray style={{ display: 'block', width: '100%', minWidth: '.4em', marginRight: '.1em' }} />
           </motion.div>
         )}
       </AnimatePresence>
