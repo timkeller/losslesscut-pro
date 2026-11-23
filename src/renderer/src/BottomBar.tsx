@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 // import useTraceUpdate from 'use-trace-update';
 import invariant from 'tiny-invariant';
 
-import { primaryTextColor, primaryColor, onAccentColor, darkModeTransition, dangerColor } from './colors';
+import { primaryTextColor, darkModeTransition, dangerColor } from './colors';
 import SegmentCutpointButton from './components/SegmentCutpointButton';
 import SetCutpointButton from './components/SetCutpointButton';
 import ExportButton from './components/ExportButton';
@@ -18,8 +18,6 @@ import SimpleModeButton from './components/SimpleModeButton';
 import { withBlur, mirrorTransform } from './util';
 import getSwal, { errorToast } from './swal';
 import { UserFacingError } from '../errors';
-import { getSegColor as getSegColorRaw } from './util/colors';
-import { useSegColors } from './contexts';
 import { isExactTimecodeMatch } from './util/duration';
 import useUserSettings from './hooks/useUserSettings';
 import useActionTitle from './hooks/useActionTitle';
@@ -89,7 +87,6 @@ const CutTimeInput = memo(({ disabled, cutTime, setCutTime, startTimeOffset, see
   parseTimecode: ParseTimecode,
 }) => {
   const { t } = useTranslation();
-  const { getSegColor } = useSegColors();
   const { timecodeFormat } = useUserSettings();
 
   const [cutTimeManual, setCutTimeManual] = useState<string>();
@@ -106,10 +103,7 @@ const CutTimeInput = memo(({ disabled, cutTime, setCutTime, startTimeOffset, see
 
   const isCutTimeManualSet = cutTimeManual !== undefined;
 
-  const border = useMemo(() => {
-    const segColor = getSegColor(currentCutSeg);
-    return `1px solid ${segColor.string()}`;
-  }, [currentCutSeg, getSegColor]);
+  const border = '1px solid var(--nn-line2)';
 
   const setTime = useCallback((timeWithOffset: number | undefined, seek: boolean) => {
     // Note: If we get an error from setCutTime, remain in the editing state (cutTimeManual)
@@ -281,7 +275,7 @@ function BottomBar({
   setCurrentSegIndex,
   jumpTimelineStart, jumpTimelineEnd, jumpCutEnd, jumpCutStart, startTimeOffset, setCutTime,
   playing, shortStep, togglePlay, toggleLoopSelectedSegments, hasAudio,
-  keyframesEnabled, toggleShowKeyframes, seekClosestKeyframe, detectedFps, isFileOpened, selectedSegments,
+  keyframesEnabled, toggleShowKeyframes, seekClosestKeyframe, detectedFps, isFileOpened,
   toggleShowThumbnails, toggleWaveformMode, waveformMode, showThumbnails,
   outputPlaybackRate, setOutputPlaybackRate,
   formatTimecode, parseTimecode, playbackRate,
@@ -339,13 +333,14 @@ function BottomBar({
   getFrameCount: GetFrameCount,
 }) {
   const { t } = useTranslation();
-  const { getSegColor } = useSegColors();
 
   const isZoomed = zoom > 1;
 
   const playStyle = useMemo<CSSProperties>(() => ({
     paddingLeft: playing ? 0 : '.1em',
-    color: 'white',
+    color: 'var(--nn-ink)',
+    background: 'var(--nn-bar2)',
+    border: '1px solid var(--nn-line2)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -355,32 +350,10 @@ function BottomBar({
     boxSizing: 'border-box',
   }), [playing]);
 
-  // ok this is a bit over-engineered but what the hell!
-  const loopSelectedSegmentsButtonStyle = useMemo<CSSProperties>(() => {
-    // need at least 2 gradient elements:
-    const selectedSegmentsSafe = (
-      selectedSegments.length >= 2
-        ? selectedSegments
-        : [
-          selectedSegments[0] ?? { segColorIndex: 0 },
-          selectedSegments[1] ?? { segColorIndex: 1 },
-        ]
-    ).slice(0, 10);
-
-    const gradientColors = selectedSegmentsSafe.map((seg, i) => {
-      const segColor = getSegColorRaw(seg);
-      // make colors stronger, the more segments
-      return `${segColor.alpha(Math.max(0.4, Math.min(0.8, selectedSegmentsSafe.length / 3))).string()} ${((i / (selectedSegmentsSafe.length - 1)) * 100).toFixed(1)}%`;
-    }).join(', ');
-
-    return {
-      ...playStyle,
-      fontSize: '.7em',
-      backgroundOffset: 30,
-      background: `linear-gradient(90deg, ${gradientColors})`,
-      border: '1px solid var(--gray-10)',
-    };
-  }, [playStyle, selectedSegments]);
+  const loopSelectedSegmentsButtonStyle = useMemo<CSSProperties>(() => ({
+    ...playStyle,
+    fontSize: '.7em',
+  }), [playStyle]);
 
   const keyframeStyle = useMemo(() => ({
     color: currentFrame?.keyframe ? primaryTextColor : undefined,
@@ -409,11 +382,11 @@ function BottomBar({
     const newIndex = currentSegIndexSafe + direction;
     const seg = cutSegments[newIndex];
 
-    const backgroundColor = seg && getSegColor(seg).string();
+    const backgroundColor = seg && 'var(--nn-bar2)';
     const opacity = seg ? undefined : 0.5;
     const text = seg ? `${newIndex + 1}` : '-';
     const segButtonStyle: CSSProperties = {
-      backgroundColor, opacity, padding: '6px 0', borderRadius: 'var(--nn-radius)', color: seg ? 'white' : undefined, fontSize: text.length === 1 ? 14 : (text.length === 2 ? 12 : 10), width: 20, boxSizing: 'border-box', letterSpacing: -1, lineHeight: '10px', fontWeight: 'bold', margin: '0 6px', whiteSpace: 'nowrap', textAlign: 'center',
+      backgroundColor, opacity, padding: '6px 0', borderRadius: 'var(--nn-radius)', color: seg ? 'var(--nn-ink)' : undefined, fontSize: text.length === 1 ? 14 : (text.length === 2 ? 12 : 10), width: 20, boxSizing: 'border-box', letterSpacing: -1, lineHeight: '10px', fontWeight: 'bold', margin: '0 6px', whiteSpace: 'nowrap', textAlign: 'center',
     };
 
     return (
@@ -494,7 +467,6 @@ function BottomBar({
 
         {keyframesEnabled && (
           <HiOutlineKey
-            size={25}
             role="button"
             title={actionTitle(t('Seek previous keyframe'), 'seekBackwardsKeyframe')}
             style={{ flexShrink: 0, marginRight: 2, transform: mirrorTransform, ...keyframeStyle }}
@@ -505,21 +477,19 @@ function BottomBar({
         {!simpleMode && (
           <HiOutlineChevronLeft
             style={{ flexShrink: 0, marginLeft: -6, marginRight: -4 }}
-            size={28}
             role="button"
             title={actionTitle(t('One frame back'), 'seekPreviousFrame')}
             onClick={() => shortStep(-1)}
           />
         )}
 
-        <div title={actionTitle(t('Play/pause'), 'togglePlayResetSpeed')} role="button" onClick={() => togglePlay()} style={{ ...playStyle, margin: '.1em .1em 0 .2em', background: primaryColor, color: onAccentColor }}>
+        <div title={actionTitle(t('Play/pause'), 'togglePlayResetSpeed')} role="button" onClick={() => togglePlay()} style={{ ...playStyle, margin: '.1em .1em 0 .2em' }}>
           <PlayPause style={{ fontSize: '.9em' }} />
         </div>
 
         {!simpleMode && (
           <HiOutlineChevronRight
             style={{ flexShrink: 0, marginRight: -6, marginLeft: -4 }}
-            size={28}
             role="button"
             title={actionTitle(t('One frame forward'), 'seekNextFrame')}
             onClick={() => shortStep(1)}
@@ -529,7 +499,6 @@ function BottomBar({
         {keyframesEnabled && (
           <HiOutlineKey
             style={{ flexShrink: 0, marginLeft: 2, ...keyframeStyle }}
-            size={25}
             role="button"
             title={actionTitle(t('Seek next keyframe'), 'seekForwardsKeyframe')}
             onClick={() => seekClosestKeyframe(1)}

@@ -12,7 +12,7 @@ import HighlightedText from './HighlightedText';
 import Select from './Select';
 import Switch from './Switch';
 
-import { primaryTextColor, warningColor } from '../colors';
+import { warningColor } from '../colors';
 import { withBlur } from '../util';
 import getSwal from '../swal';
 import { isMov as ffmpegIsMov } from '../util/streams';
@@ -40,7 +40,7 @@ const adjustCutFromValues = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const adjustCutToValues = [-10, -9, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 const HelpIcon = ({ onClick, style }: { onClick: () => void, style?: CSSProperties }) => (
-  <HiOutlineQuestionMarkCircle role="button" onClick={withBlur(onClick)} style={{ cursor: 'pointer', color: primaryTextColor, verticalAlign: 'middle', fontSize: '1.5em', ...style }} />
+  <HiOutlineQuestionMarkCircle role="button" onClick={withBlur(onClick)} style={{ cursor: 'pointer', color: 'var(--nn-ink3)', verticalAlign: 'middle', fontSize: '1.5em', ...style }} />
 );
 
 function ShiftTimes({ values, num, setNum }: { values: number[], num: number, setNum: (n: number) => void }) {
@@ -103,7 +103,7 @@ function renderGenericNotice(notice: GenericNotice) {
         <Notice notice={notice} />
       </td>
       <td>
-        {url != null && <HiOutlineQuestionMarkCircle style={{ cursor: 'pointer', fontSize: '1.5em', flexShrink: 0, color: primaryTextColor }} title={i18n.t('Learn more')} role="button" tabIndex={0} onClick={() => mainApi.openExternal(url)} />}
+        {url != null && <HiOutlineQuestionMarkCircle style={{ cursor: 'pointer', fontSize: '1.5em', flexShrink: 0, color: 'var(--nn-ink3)' }} title={i18n.t('Learn more')} role="button" tabIndex={0} onClick={() => mainApi.openExternal(url)} />}
       </td>
     </tr>
   );
@@ -709,7 +709,7 @@ function ExportConfirm({
                   {t('More settings')}
                 </td>
                 <td>
-                  <HiOutlineCog6Tooth size={24} role="button" onClick={toggleSettings} style={{ marginLeft: 5 }} />
+                  <HiOutlineCog6Tooth role="button" onClick={toggleSettings} style={{ marginLeft: 5 }} />
                 </td>
                 <td />
               </AnimatedTr>

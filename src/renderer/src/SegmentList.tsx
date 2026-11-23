@@ -15,11 +15,11 @@ import prettyBytes from 'pretty-bytes';
 import useContextMenu from './hooks/useContextMenu';
 import useUserSettings from './hooks/useUserSettings';
 import useActionTitle from './hooks/useActionTitle';
-import { saveColor, controlsBackground, primaryTextColor, darkModeTransition } from './colors';
+import { saveColor, controlsBackground, darkModeTransition } from './colors';
 import { useSegColors } from './contexts';
 import { getSegmentTags } from './segments';
 import TagEditor, { cancelTagEditOnEscape } from './components/TagEditor';
-import type { ContextMenuTemplate, DefiniteSegmentBase, FormatTimecode, GetFrameCount, InverseCutSegment, SegmentBase, SegmentColorIndex, SegmentTags, StateSegment } from './types';
+import type { ContextMenuTemplate, DefiniteSegmentBase, FormatTimecode, GetFrameCount, InverseCutSegment, SegmentBase, SegmentTags, StateSegment } from './types';
 import type { UseSegments } from './hooks/useSegments';
 import * as Dialog from './components/Dialog';
 import { DialogButton } from './components/Button';
@@ -27,11 +27,11 @@ import getSwal from './swal';
 
 
 const buttonBaseStyle: CSSProperties = {
-  margin: '0 3px', borderRadius: 'var(--nn-radius)', color: 'white', cursor: 'pointer', userSelect: 'none',
+  margin: '0 3px', borderRadius: 'var(--nn-radius)', color: 'var(--nn-ink)', border: '1px solid var(--nn-line2)', cursor: 'pointer', userSelect: 'none',
 };
 
-const disabledButtonStyle = { color: 'var(--gray-10)', backgroundColor: 'var(--gray-6)' };
-const neutralButtonColor = 'var(--gray-9)';
+const disabledButtonStyle = { color: 'var(--nn-ink3)', backgroundColor: 'transparent' };
+const neutralButtonColor = 'var(--nn-bar2)';
 
 // eslint-disable-next-line react/display-name
 const Segment = memo(({
@@ -258,7 +258,7 @@ const Segment = memo(({
         <span style={{ cursor, fontSize: `${Math.min(1, 26 / timeStr.length) * 0.75}em`, whiteSpace: 'nowrap' }}>{timeStr}</span>
       </div>
 
-      {'name' in seg && seg.name && <span style={{ fontSize: '.75em', color: primaryTextColor, marginRight: '.3em' }}>{seg.name}</span>}
+      {'name' in seg && seg.name && <span style={{ fontSize: '.75em', color: 'var(--nn-ink2)', marginRight: '.3em' }}>{seg.name}</span>}
       {Object.entries(tags).map(([name, value]) => (
         <span style={{ fontSize: '.7em', backgroundColor: 'var(--gray-5)', color: 'var(--gray-12)', borderRadius: 'var(--nn-radius)', padding: '0 .2em', marginRight: '.1em' }} key={name}>{name}:<b>{value}</b></span>
       ))}
@@ -283,7 +283,7 @@ const Segment = memo(({
 
       {!invertCutSegments && selected != null && (
         <div style={{ position: 'absolute', right: 3, bottom: 3 }}>
-          <CheckIcon className="selected" size={20} color="var(--gray-12)" onClick={onToggleSegmentSelectedClick} />
+          <CheckIcon className="selected" color="var(--gray-12)" onClick={onToggleSegmentSelectedClick} />
         </div>
       )}
     </div>
@@ -304,7 +304,6 @@ function SegmentList({
   removeSegment,
   onRemoveSelected,
   onLabelSegment,
-  currentCutSeg,
   firstSegmentAtCursor,
   toggleSegmentsList,
   splitCurrentSegment,
@@ -374,16 +373,11 @@ function SegmentList({
   getSegEstimatedSize: UseSegments['getSegEstimatedSize'],
 }) {
   const { t } = useTranslation();
-  const { getSegColor, nextSegColorIndex } = useSegColors();
   const [draggingId, setDraggingId] = useState<UniqueIdentifier | undefined>();
 
   const { invertCutSegments, simpleMode, springAnimation } = useUserSettings();
   const actionTitle = useActionTitle();
 
-  const getButtonColor = useCallback((seg: SegmentColorIndex | undefined, next?: boolean) => getSegColor(seg ? { segColorIndex: next ? seg.segColorIndex + 1 : seg.segColorIndex } : undefined).string(), [getSegColor]);
-  const currentSegColor = useMemo(() => getButtonColor(currentCutSeg), [currentCutSeg, getButtonColor]);
-  const segAtCursorColor = useMemo(() => getButtonColor(firstSegmentAtCursor), [getButtonColor, firstSegmentAtCursor]);
-  const nextSegmentColor = useMemo(() => getButtonColor({ segColorIndex: nextSegColorIndex }, false), [getButtonColor, nextSegColorIndex]);
 
   const segmentsTotal = useMemo(() => selectedSegments.reduce((acc, seg) => (seg.end == null ? 0 : seg.end - seg.start) + acc, 0), [selectedSegments]);
 
@@ -434,16 +428,14 @@ function SegmentList({
       <>
         <div style={{ display: 'flex', padding: '5px 0', alignItems: 'center', justifyContent: 'center', borderBottom: '1px solid var(--gray-6)' }}>
           <HiOutlinePlus
-            size={24}
-            style={{ ...buttonBaseStyle, background: nextSegmentColor }}
+            style={{ ...buttonBaseStyle, background: neutralButtonColor }}
             role="button"
             title={actionTitle(t('Add segment'), 'addSegment')}
             onClick={addSegment}
           />
 
           <HiOutlineMinus
-            size={24}
-            style={{ ...buttonBaseStyle, ...(cutSegments.length > 0 ? { backgroundColor: currentSegColor } : disabledButtonStyle) }}
+            style={{ ...buttonBaseStyle, ...(cutSegments.length > 0 ? { backgroundColor: neutralButtonColor } : disabledButtonStyle) }}
             role="button"
             title={actionTitle(t('Remove cutpoint from segment {{segmentNumber}}', { segmentNumber: currentSegIndex + 1 }), 'removeCurrentCutpoint')}
             onClick={() => removeSegment(currentSegIndex)}
@@ -452,34 +444,30 @@ function SegmentList({
           {!invertCutSegments && !simpleMode && (
             <>
               <HiOutlineBarsArrowDown
-                size={16}
                 title={actionTitle(t('Change segment order'), 'reorderSegsByStartTime')}
                 role="button"
-                style={{ ...buttonBaseStyle, padding: 4, ...(cutSegments.length >= 2 ? { backgroundColor: currentSegColor } : disabledButtonStyle) }}
+                style={{ ...buttonBaseStyle, padding: 4, ...(cutSegments.length >= 2 ? { backgroundColor: neutralButtonColor } : disabledButtonStyle) }}
                 onClick={() => onReorderSegs(currentSegIndex)}
               />
 
               <HiOutlineTag
-                size={16}
                 title={actionTitle(t('Label segment'), 'labelCurrentSegment')}
                 role="button"
-                style={{ ...buttonBaseStyle, padding: 4, ...(cutSegments.length > 0 ? { backgroundColor: currentSegColor } : disabledButtonStyle) }}
+                style={{ ...buttonBaseStyle, padding: 4, ...(cutSegments.length > 0 ? { backgroundColor: neutralButtonColor } : disabledButtonStyle) }}
                 onClick={() => onLabelSegment(currentSegIndex)}
               />
             </>
           )}
 
           <HiOutlineArrowsPointingOut
-            size={22}
             title={actionTitle(t('Split segment at cursor'), 'splitCurrentSegment')}
             role="button"
-            style={{ ...buttonBaseStyle, padding: 1, ...(firstSegmentAtCursor ? { backgroundColor: segAtCursorColor } : disabledButtonStyle) }}
+            style={{ ...buttonBaseStyle, padding: 1, ...(firstSegmentAtCursor ? { backgroundColor: neutralButtonColor } : disabledButtonStyle) }}
             onClick={splitCurrentSegment}
           />
 
           {!invertCutSegments && (
             <HiOutlineCheckCircle
-              size={22}
               title={actionTitle(t('Invert segment selection'), 'invertSelectedSegments')}
               role="button"
               style={{ ...buttonBaseStyle, padding: 1, ...(cutSegments.length > 0 ? { backgroundColor: neutralButtonColor } : disabledButtonStyle) }}

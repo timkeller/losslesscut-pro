@@ -17,7 +17,7 @@ import type { FFprobeStream } from '../../../common/ffprobe';
 import Button, { DialogButton } from './Button';
 import type { GeneratedOutFileNames, GenerateMergedOutFileNames } from '../util/outputNameTemplate';
 import { defaultMergedFileTemplate } from '../util/outputNameTemplate';
-import { dangerColor, primaryTextColor, saveColor, warningColor } from '../colors';
+import { dangerColor, saveColor, warningColor } from '../colors';
 import * as Dialog from './Dialog';
 import FileNameTemplateEditor from './FileNameTemplateEditor';
 import HighlightedText from './HighlightedText';
@@ -337,8 +337,8 @@ function ConcatDialog({ isShown, onHide, paths, mergedFileTemplate: storedMerged
             )}
 
             {simpleMode && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0 .5em', color: primaryTextColor }}>
-                <HiOutlineInformationCircle color={primaryTextColor} style={{ verticalAlign: 'middle' }} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0 .5em', color: 'var(--nn-ink2)' }}>
+                <HiOutlineInformationCircle color="var(--nn-ink3)" style={{ verticalAlign: 'middle' }} />
                 {t('You are in simple mode, meaning some functionality has been simplified or hidden.')}
               </div>
             )}
