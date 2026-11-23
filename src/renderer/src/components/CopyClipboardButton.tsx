@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { memo, useCallback } from 'react';
-import { FaClipboard } from 'react-icons/fa';
+import { HiOutlineClipboard } from 'react-icons/hi2';
 import type { MotionStyle } from 'motion/react';
 import { motion, useAnimation } from 'motion/react';
 import { useTranslation } from 'react-i18next';
@@ -25,7 +25,7 @@ function CopyClipboardButton({ text, style, children }: {
 
   return (
     <motion.span animate={animation} style={{ display: 'inline-block', cursor: 'pointer', ...style }}>
-      {children != null ? children({ onClick }) : <FaClipboard title={t('Copy to clipboard')} onClick={onClick} />}
+      {children != null ? children({ onClick }) : <HiOutlineClipboard title={t('Copy to clipboard')} onClick={onClick} />}
     </motion.span>
   );
 }

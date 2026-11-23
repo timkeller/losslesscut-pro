@@ -1,7 +1,7 @@
-import { FaSpinner } from 'react-icons/fa';
+import { HiOutlineArrowPath } from 'react-icons/hi2';
 
 export default function Spinner() {
   return (
-    <FaSpinner className="spinner-animation" />
+    <HiOutlineArrowPath className="spinner-animation" />
   );
 }

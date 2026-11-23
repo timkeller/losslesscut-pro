@@ -1,6 +1,6 @@
 import type { ChangeEventHandler, ChangeEvent } from 'react';
 import { memo, useState, useCallback, useRef, useEffect } from 'react';
-import { MdSubtitles } from 'react-icons/md';
+import { HiOutlineChatBubbleBottomCenterText } from 'react-icons/hi2';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 
@@ -125,7 +125,7 @@ function PlaybackStreamSelector({
         </motion.div>
       )}
 
-      <MdSubtitles
+      <HiOutlineChatBubbleBottomCenterText
         size={30}
         role="button"
         style={{ margin: '0 7px', color: 'var(--gray-12)', opacity: 0.7 }}

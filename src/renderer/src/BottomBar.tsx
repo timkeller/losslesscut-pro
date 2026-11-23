@@ -1,11 +1,8 @@
 import type { CSSProperties, ClipboardEvent, Dispatch, SubmitEvent, KeyboardEvent, SetStateAction } from 'react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { MdRotate90DegreesCcw } from 'react-icons/md';
+import { HiOutlineArrowUturnRight, HiOutlineArrowsRightLeft, HiOutlineBackward, HiOutlineCamera, HiOutlineChartBar, HiOutlineChevronLeft, HiOutlineChevronRight, HiOutlineExclamationTriangle, HiOutlineFilm, HiOutlineForward, HiOutlineKey, HiOutlinePause, HiOutlinePlay, HiOutlineRectangleStack, HiOutlineTrash } from 'react-icons/hi2';
 import { useTranslation } from 'react-i18next';
-import { IoIosCamera, IoMdKey, IoMdSpeedometer } from 'react-icons/io';
-import { FaYinYang, FaTrashAlt, FaStepBackward, FaStepForward, FaCaretLeft, FaCaretRight, FaPause, FaPlay, FaImages, FaKey, FaExclamationTriangle } from 'react-icons/fa';
-import { GiSoundWaves } from 'react-icons/gi';
 // import useTraceUpdate from 'use-trace-update';
 import invariant from 'tiny-invariant';
 
@@ -67,7 +64,7 @@ const InvertCutModeButton = memo(({ invertCutSegments, setInvertCutSegments }: {
         animate={{ rotateX: invertCutSegments ? 0 : 180 }}
         transition={{ duration: 0.3 }}
       >
-        <FaYinYang
+        <HiOutlineArrowsRightLeft
           role="button"
           title={t(invertCutSegments ? 'Discard selected segments' : 'Keep selected segments')}
           style={{ display: 'block', fontSize: '1.5em', color: invertCutSegments ? dangerColor : undefined }}
@@ -431,8 +428,8 @@ function BottomBar({
     );
   }
 
-  const PlayPause = playing ? FaPause : FaPlay;
-  const PlayPauseMode = playing && (playbackMode === 'play-selected-segments' || playbackMode === 'loop-selected-segments') ? FaPause : FaPlay;
+  const PlayPause = playing ? HiOutlinePause : HiOutlinePlay;
+  const PlayPauseMode = playing && (playbackMode === 'play-selected-segments' || playbackMode === 'loop-selected-segments') ? HiOutlinePause : HiOutlinePlay;
 
   const currentCutSegOrDefault = useMemo(() => currentCutSeg ?? { segColorIndex: 0 }, [currentCutSeg]);
 
@@ -445,7 +442,7 @@ function BottomBar({
           {!simpleMode && (
             <>
               {hasAudio && (
-                <GiSoundWaves
+                <HiOutlineChartBar
                   style={{ fontSize: '1.6em', padding: '0 .1em', color: waveformMode != null ? primaryTextColor : undefined }}
                   role="button"
                   title={actionTitle(t('Show waveform'), 'toggleWaveformMode')}
@@ -454,14 +451,14 @@ function BottomBar({
               )}
               {hasVideo && (
                 <>
-                  <FaImages
+                  <HiOutlineRectangleStack
                     style={{ fontSize: '1.1em', padding: '0 .2em', color: showThumbnails ? primaryTextColor : undefined }}
                     role="button"
                     title={actionTitle(t('Show thumbnails'), 'toggleShowThumbnails')}
                     onClick={toggleShowThumbnails}
                   />
 
-                  <FaKey
+                  <HiOutlineKey
                     style={{ fontSize: '1em', padding: '0 .2em', color: keyframesEnabled ? primaryTextColor : undefined }}
                     role="button"
                     title={actionTitle(t('Show keyframes'), 'toggleShowKeyframes')}
@@ -477,7 +474,7 @@ function BottomBar({
 
         {!simpleMode && (
           <>
-            <FaStepBackward
+            <HiOutlineBackward
               size={16}
               style={{ flexShrink: 0 }}
               title={actionTitle(t('Jump to start of video'), 'jumpTimelineStart')}
@@ -487,7 +484,7 @@ function BottomBar({
 
             {renderJumpCutpointButton(-1)}
 
-            <SegmentCutpointButton currentCutSeg={currentCutSeg} side="start" Icon={FaStepBackward} onClick={jumpCutStart} title={actionTitle(t('Jump to current segment\'s start time'), 'jumpCutStart')} style={{ marginRight: 5 }} />
+            <SegmentCutpointButton currentCutSeg={currentCutSeg} side="start" Icon={HiOutlineBackward} onClick={jumpCutStart} title={actionTitle(t('Jump to current segment\'s start time'), 'jumpCutStart')} style={{ marginRight: 5 }} />
           </>
         )}
 
@@ -496,7 +493,7 @@ function BottomBar({
         {!simpleMode && <CutTimeInput disabled={!isFileOpened} currentCutSeg={currentCutSeg} startTimeOffset={startTimeOffset} seekAbs={seekAbs} cutTime={currentCutSeg?.start} setCutTime={setCutTime} isStart formatTimecode={formatTimecode} parseTimecode={parseTimecode} />}
 
         {keyframesEnabled && (
-          <IoMdKey
+          <HiOutlineKey
             size={25}
             role="button"
             title={actionTitle(t('Seek previous keyframe'), 'seekBackwardsKeyframe')}
@@ -506,7 +503,7 @@ function BottomBar({
         )}
 
         {!simpleMode && (
-          <FaCaretLeft
+          <HiOutlineChevronLeft
             style={{ flexShrink: 0, marginLeft: -6, marginRight: -4 }}
             size={28}
             role="button"
@@ -520,7 +517,7 @@ function BottomBar({
         </div>
 
         {!simpleMode && (
-          <FaCaretRight
+          <HiOutlineChevronRight
             style={{ flexShrink: 0, marginRight: -6, marginLeft: -4 }}
             size={28}
             role="button"
@@ -530,7 +527,7 @@ function BottomBar({
         )}
 
         {keyframesEnabled && (
-          <IoMdKey
+          <HiOutlineKey
             style={{ flexShrink: 0, marginLeft: 2, ...keyframeStyle }}
             size={25}
             role="button"
@@ -545,11 +542,11 @@ function BottomBar({
 
         {!simpleMode && (
           <>
-            <SegmentCutpointButton currentCutSeg={currentCutSeg} side="end" Icon={FaStepForward} onClick={jumpCutEnd} title={actionTitle(t('Jump to current segment\'s end time'), 'jumpCutEnd')} style={{ marginLeft: 5 }} />
+            <SegmentCutpointButton currentCutSeg={currentCutSeg} side="end" Icon={HiOutlineForward} onClick={jumpCutEnd} title={actionTitle(t('Jump to current segment\'s end time'), 'jumpCutEnd')} style={{ marginLeft: 5 }} />
 
             {renderJumpCutpointButton(1)}
 
-            <FaStepForward
+            <HiOutlineForward
               size={16}
               style={{ flexShrink: 0 }}
               title={actionTitle(t('Jump to end of video'), 'jumpTimelineEnd')}
@@ -589,7 +586,7 @@ function BottomBar({
             <div ref={playbackRateRef} title={t('Playback rate')} style={{ color: 'var(--gray-11)', fontSize: '.7em', borderRadius: 'var(--nn-radius)' }}>{playbackRate.toFixed(1)}</div>
 
             <div style={{ whiteSpace: 'nowrap' }}>
-              <IoMdSpeedometer title={t('Change FPS')} style={{ fontSize: '1.3em', verticalAlign: 'middle' }} role="button" onClick={handleChangePlaybackRateClick} />
+              <HiOutlineFilm title={t('Change FPS')} style={{ fontSize: '1.3em', verticalAlign: 'middle' }} role="button" onClick={handleChangePlaybackRateClick} />
 
               {detectedFps != null && (
                 <span title={t('Video FPS')} role="button" onClick={handleChangePlaybackRateClick} style={{ color: 'var(--gray-11)', fontSize: '.7em', marginLeft: '.3em' }}>{(detectedFps * outputPlaybackRate).toFixed(3)}</span>
@@ -600,7 +597,7 @@ function BottomBar({
 
         {isFileOpened && !simpleMode && hasVideo && (
           <div onClick={increaseRotation} role="button" style={{ whiteSpace: 'nowrap' }}>
-            <MdRotate90DegreesCcw
+            <HiOutlineArrowUturnRight
               style={{ fontSize: '1.3em', verticalAlign: 'middle', color: isRotationSet ? primaryTextColor : undefined }}
               title={actionTitle(`${t('Set output rotation. Current: ')} ${isRotationSet ? rotationStr : t('Don\'t modify')}`, 'increaseRotation')}
             />
@@ -621,7 +618,7 @@ function BottomBar({
         </div>
 
         {!simpleMode && isFileOpened && (
-          <FaTrashAlt
+          <HiOutlineTrash
             title={actionTitle(t('Close file and clean up'), 'cleanupFilesDialog')}
             style={{ fontSize: '1em', color: dangerColor }}
             onClick={cleanupFilesDialog}
@@ -631,7 +628,7 @@ function BottomBar({
 
         {hasVideo && (
           <div style={{ whiteSpace: 'nowrap' }}>
-            <IoIosCamera
+            <HiOutlineCamera
               role="button"
               style={{ fontSize: '1.9em', verticalAlign: 'middle' }}
               title={actionTitle(t('Capture frame'), 'captureSnapshot')}
@@ -648,7 +645,7 @@ function BottomBar({
           </div>
         )}
 
-        {!exportConfirmEnabled && (<FaExclamationTriangle style={{ color: dangerColor, marginLeft: '.4em' }} title={t('Export options screen is disabled, and you will not see any important notices or warnings.')} />)}
+        {!exportConfirmEnabled && (<HiOutlineExclamationTriangle style={{ color: dangerColor, marginLeft: '.4em' }} title={t('Export options screen is disabled, and you will not see any important notices or warnings.')} />)}
         {(!simpleMode || !exportConfirmEnabled) && <ToggleExportConfirm style={{ marginLeft: exportConfirmEnabled ? '.4em' : undefined }} />}
 
         {isFileOpened && (

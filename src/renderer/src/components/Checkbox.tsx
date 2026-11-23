@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import type { CheckboxProps } from '@radix-ui/react-checkbox';
 import { Root, Indicator } from '@radix-ui/react-checkbox';
-import { FaCheck } from 'react-icons/fa';
+import { HiOutlineCheck } from 'react-icons/hi2';
 
 import classes from './Checkbox.module.css';
 
@@ -12,7 +12,7 @@ export default function Checkbox({ label, disabled, style, ...props }: CheckboxP
     <div style={{ display: 'flex', alignItems: 'center', ...style }}>
       <Root className={classes['CheckboxRoot']} disabled={disabled} {...props} id={id}>
         <Indicator className={classes['CheckboxIndicator']}>
-          <FaCheck style={{ fontSize: '.7em' }} />
+          <HiOutlineCheck style={{ fontSize: '.7em' }} />
         </Indicator>
       </Root>
 

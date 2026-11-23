@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FaImage } from 'react-icons/fa';
+import { HiOutlinePhoto } from 'react-icons/hi2';
 
 import useUserSettings from '../hooks/useUserSettings';
 import useActionTitle from '../hooks/useActionTitle';
@@ -18,7 +18,7 @@ function CaptureFormatButton({ showIcon = false, ...props }: { showIcon?: boolea
       onClick={withBlur(toggleCaptureFormat)}
       {...props}
     >
-      {showIcon && <FaImage style={{ verticalAlign: 'middle', fontSize: '1.3em', marginRight: '.7em' }} />}
+      {showIcon && <HiOutlinePhoto style={{ verticalAlign: 'middle', fontSize: '1.3em', marginRight: '.7em' }} />}
       {captureFormat.toUpperCase()}
     </Button>
   );

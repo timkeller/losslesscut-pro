@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { motion } from 'motion/react';
-import { FaTrashAlt, FaSave } from 'react-icons/fa';
+import { HiOutlineArrowDownTray, HiOutlineTrash } from 'react-icons/hi2';
 
 import { saveColor } from './colors';
 import useUserSettings from './hooks/useUserSettings';
@@ -42,9 +42,9 @@ function BetweenSegments({ start, end, fileDurationNonZero, invertCutSegments }:
       {effectiveExportMode !== 'segments_to_chapters' && (
         <>
           {invertCutSegments ? (
-            <FaSave style={{ color: saveColor }} />
+            <HiOutlineArrowDownTray style={{ color: saveColor }} />
           ) : (
-            <FaTrashAlt style={{ color: 'var(--gray-10)' }} />
+            <HiOutlineTrash style={{ color: 'var(--gray-10)' }} />
           )}
           <div style={{ flexGrow: 1, borderBottom: '1px solid var(--nn-line2)', marginLeft: 5, marginRight: 5 }} />
         </>

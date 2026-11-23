@@ -1,7 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { memo, useCallback, useEffect, useRef } from 'react';
-import { IoIosSettings } from 'react-icons/io';
-import { FaFilter, FaList, FaLock, FaMoon, FaSun, FaUnlock } from 'react-icons/fa';
+import { HiOutlineCog6Tooth, HiOutlineFunnel, HiOutlineListBullet, HiOutlineLockClosed, HiOutlineLockOpen, HiOutlineMoon, HiOutlineSun } from 'react-icons/hi2';
 import { useTranslation } from 'react-i18next';
 import Button from './components/Button';
 
@@ -55,14 +54,14 @@ function TopMenu({
   const actionTitle = useActionTitle();
   const workingDirButtonRef = useRef<HTMLButtonElement>(null);
 
-  const DarkMode = darkMode ? FaSun : FaMoon;
+  const DarkMode = darkMode ? HiOutlineSun : HiOutlineMoon;
 
   const onOutFormatLockedClick = useCallback(() => setOutFormatLocked((v) => (v ? undefined : fileFormat)), [fileFormat, setOutFormatLocked]);
 
   const showClearWorkingDirButton = Boolean(customOutDir);
 
   function renderFormatLock() {
-    const Icon = outFormatLocked ? FaLock : FaUnlock;
+    const Icon = outFormatLocked ? HiOutlineLockClosed : HiOutlineLockOpen;
     return (
       <Button style={{ marginRight: '.7em' }}>
         <Icon onClick={onOutFormatLockedClick} title={t('Lock/unlock output format')} style={{ fontSize: '.8em', color: outFormatLocked ? primaryTextColor : undefined }} />
@@ -94,7 +93,7 @@ function TopMenu({
       {filePath && (
         <>
           <Button onClick={withBlur(() => setStreamsSelectorShown(true))}>
-            <FaList style={{ fontSize: '.7em', marginRight: '.5em' }} />
+            <HiOutlineListBullet style={{ fontSize: '.7em', marginRight: '.5em' }} />
             {t('Tracks')} ({numStreamsToCopy}/{numStreamsTotal})
           </Button>
 
@@ -103,7 +102,7 @@ function TopMenu({
               onClick={withBlur(() => applyEnabledStreamsFilter())}
               title={actionTitle(t('Toggle tracks using current filter'), 'toggleStripCurrentFilter')}
             >
-              <FaFilter
+              <HiOutlineFunnel
                 style={{ fontSize: '.8em', verticalAlign: 'middle' }}
               />
             </Button>
@@ -112,7 +111,7 @@ function TopMenu({
           <Button
             onClick={changeEnabledStreamsFilter}
           >
-            {enabledStreamsFilter == null && <FaFilter style={{ fontSize: '.7em', marginRight: '.4em' }} />}
+            {enabledStreamsFilter == null && <HiOutlineFunnel style={{ fontSize: '.7em', marginRight: '.4em' }} />}
             {t('Filter tracks')}
           </Button>
         </>
@@ -145,7 +144,7 @@ function TopMenu({
       )}
 
       <Button onClick={toggleSettings} title={actionTitle(t('Settings'), 'toggleSettings')}>
-        <IoIosSettings style={{ fontSize: '1em', verticalAlign: 'bottom' }} />
+        <HiOutlineCog6Tooth style={{ fontSize: '1em', verticalAlign: 'bottom' }} />
       </Button>
     </div>
   );

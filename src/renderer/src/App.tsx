@@ -1,14 +1,12 @@
 import type { CSSProperties, ReactEventHandler, FocusEventHandler, DragEventHandler } from 'react';
 import { memo, useEffect, useState, useCallback, useRef, useMemo } from 'react';
-import { FaRegTimesCircle } from 'react-icons/fa';
-import { MdRotate90DegreesCcw } from 'react-icons/md';
+import { HiOutlineArrowUturnRight, HiOutlineBars3, HiOutlineXCircle } from 'react-icons/hi2';
 import { AnimatePresence, MotionConfig } from 'motion/react';
 import i18n from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { produce } from 'immer';
 import screenfull from 'screenfull';
 import type { IpcRendererEvent } from 'electron';
-import { IoMdMenu } from 'react-icons/io';
 import fromPairs from 'lodash/fromPairs';
 import sum from 'lodash/sum';
 import invariant from 'tiny-invariant';
@@ -2601,7 +2599,7 @@ function App() {
                       <div style={{ position: 'absolute', top: 0, right: 0, left: 0, marginTop: '1em', marginLeft: '1em', color: 'var(--gray-12)', opacity: 0.7, display: 'flex', alignItems: 'center', pointerEvents: 'none' }}>
                         {isRotationSet ? (
                           <>
-                            <MdRotate90DegreesCcw size={26} style={{ marginRight: 5 }} />
+                            <HiOutlineArrowUturnRight size={26} style={{ marginRight: 5 }} />
                             {t('Rotation preview')}
                           </>
                         ) : (
@@ -2612,7 +2610,7 @@ function App() {
 
                         <div style={{ cursor: 'pointer', pointerEvents: 'initial', color: 'var(--gray-12)', opacity: 0.7, padding: '.2em', marginLeft: '.5em' }} role="button" onClick={() => incrementMediaSourceQuality()} title={t('Select playback quality')}>{mediaSourceQualities[mediaSourceQuality]}</div>
 
-                        {!compatPlayerRequired && <FaRegTimesCircle role="button" style={{ cursor: 'pointer', pointerEvents: 'initial', verticalAlign: 'middle', padding: '.2em' }} onClick={handleHideCompatPlayerClick} />}
+                        {!compatPlayerRequired && <HiOutlineXCircle role="button" style={{ cursor: 'pointer', pointerEvents: 'initial', verticalAlign: 'middle', padding: '.2em' }} onClick={handleHideCompatPlayerClick} />}
                       </div>
                     )}
 
@@ -2625,7 +2623,7 @@ function App() {
                         )}
 
                         {!showRightBar && (
-                          <IoMdMenu
+                          <HiOutlineBars3
                             title={t('Show sidebar')}
                             size={30}
                             role="button"

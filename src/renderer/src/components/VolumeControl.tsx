@@ -1,6 +1,6 @@
 import type { ChangeEventHandler } from 'react';
 import { memo, useState, useCallback, useRef, useEffect } from 'react';
-import { FaVolumeMute, FaVolumeUp } from 'react-icons/fa';
+import { HiOutlineSpeakerWave, HiOutlineSpeakerXMark } from 'react-icons/hi2';
 import { useTranslation } from 'react-i18next';
 
 import useActionTitle from '../hooks/useActionTitle';
@@ -36,7 +36,7 @@ function VolumeControl({ playbackVolume, setPlaybackVolume, onToggleMutedClick }
     }
   }, [onToggleMutedClick, volumeControlVisible]);
 
-  const VolumeIcon = playbackVolume === 0 ? FaVolumeMute : FaVolumeUp;
+  const VolumeIcon = playbackVolume === 0 ? HiOutlineSpeakerXMark : HiOutlineSpeakerWave;
 
   return (
     <>

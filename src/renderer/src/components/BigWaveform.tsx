@@ -1,6 +1,6 @@
 import type { CSSProperties, MouseEventHandler, WheelEventHandler } from 'react';
 import { memo, useEffect, useState, useCallback, useRef, useMemo } from 'react';
-import { FaExclamationCircle } from 'react-icons/fa';
+import { HiOutlineExclamationCircle } from 'react-icons/hi2';
 
 import { ffmpegExtractWindow } from '../util/constants';
 import type { WaveformSlice } from '../types';
@@ -121,7 +121,7 @@ function BigWaveform({ waveforms, relevantTime, playing, fileDurationNonZero, zo
               draggable={false}
               style={{ ...style, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
             >
-              {waveform.failed ? <FaExclamationCircle color="var(--red-11)" /> : <Spinner />}
+              {waveform.failed ? <HiOutlineExclamationCircle color="var(--red-11)" /> : <Spinner />}
             </div>
           );
         }

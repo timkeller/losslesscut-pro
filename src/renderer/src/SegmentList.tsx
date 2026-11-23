@@ -1,7 +1,6 @@
 import type { SetStateAction, Dispatch, MouseEventHandler, CSSProperties } from 'react';
 import { memo, useMemo, useRef, useCallback, useState, useEffect } from 'react';
-import { FaYinYang, FaSave, FaPlus, FaMinus, FaTag, FaSortNumericDown, FaRegCheckCircle, FaRegCircle, FaTimes } from 'react-icons/fa';
-import { AiOutlineSplitCells } from 'react-icons/ai';
+import { HiOutlineArrowDownTray, HiOutlineArrowsPointingOut, HiOutlineArrowsRightLeft, HiOutlineBarsArrowDown, HiOutlineCheckCircle, HiOutlineMinus, HiOutlineMinusCircle, HiOutlinePlus, HiOutlineTag, HiOutlineXMark } from 'react-icons/hi2';
 import { motion } from 'motion/react';
 import { useTranslation, Trans } from 'react-i18next';
 import type { DragEndEvent, DragStartEvent, UniqueIdentifier } from '@dnd-kit/core';
@@ -165,7 +164,7 @@ const Segment = memo(({
 
   function renderNumber() {
     if (invertCutSegments || !('segColorIndex' in seg)) {
-      return <FaSave style={{ color: saveColor, marginRight: '.2em', verticalAlign: 'middle' }} size={14} />;
+      return <HiOutlineArrowDownTray style={{ color: saveColor, marginRight: '.2em', verticalAlign: 'middle' }} size={14} />;
     }
 
     const segColor = getSegColor(seg);
@@ -183,7 +182,7 @@ const Segment = memo(({
     jumpSegStart(index);
   }, [index, invertCutSegments, jumpSegStart]);
 
-  const CheckIcon = selected ? FaRegCheckCircle : FaRegCircle;
+  const CheckIcon = selected ? HiOutlineCheckCircle : HiOutlineMinusCircle;
 
   const onToggleSegmentSelectedClick = useCallback<MouseEventHandler>((e) => {
     e.stopPropagation();
@@ -398,7 +397,7 @@ function SegmentList({
     if (segmentsOrInverse.length === 0) {
       if (invertCutSegments) {
         return (
-          <Trans>You have enabled the &quot;invert segments&quot; mode <FaYinYang style={{ verticalAlign: 'middle' }} /> which will cut away selected segments instead of keeping them. But there is no space between any segments, or at least two segments are overlapping. This would not produce any output. Either make room between segments or click the Yinyang <FaYinYang style={{ verticalAlign: 'middle' }} /> symbol below to disable this mode. Alternatively you may combine overlapping segments from the menu.</Trans>
+          <Trans>You have enabled the &quot;invert segments&quot; mode <HiOutlineArrowsRightLeft style={{ verticalAlign: 'middle' }} /> which will cut away selected segments instead of keeping them. But there is no space between any segments, or at least two segments are overlapping. This would not produce any output. Either make room between segments or click the Yinyang <HiOutlineArrowsRightLeft style={{ verticalAlign: 'middle' }} /> symbol below to disable this mode. Alternatively you may combine overlapping segments from the menu.</Trans>
         );
       }
       return t('No segments to export.');
@@ -434,7 +433,7 @@ function SegmentList({
     return (
       <>
         <div style={{ display: 'flex', padding: '5px 0', alignItems: 'center', justifyContent: 'center', borderBottom: '1px solid var(--gray-6)' }}>
-          <FaPlus
+          <HiOutlinePlus
             size={24}
             style={{ ...buttonBaseStyle, background: nextSegmentColor }}
             role="button"
@@ -442,7 +441,7 @@ function SegmentList({
             onClick={addSegment}
           />
 
-          <FaMinus
+          <HiOutlineMinus
             size={24}
             style={{ ...buttonBaseStyle, ...(cutSegments.length > 0 ? { backgroundColor: currentSegColor } : disabledButtonStyle) }}
             role="button"
@@ -452,7 +451,7 @@ function SegmentList({
 
           {!invertCutSegments && !simpleMode && (
             <>
-              <FaSortNumericDown
+              <HiOutlineBarsArrowDown
                 size={16}
                 title={actionTitle(t('Change segment order'), 'reorderSegsByStartTime')}
                 role="button"
@@ -460,7 +459,7 @@ function SegmentList({
                 onClick={() => onReorderSegs(currentSegIndex)}
               />
 
-              <FaTag
+              <HiOutlineTag
                 size={16}
                 title={actionTitle(t('Label segment'), 'labelCurrentSegment')}
                 role="button"
@@ -470,7 +469,7 @@ function SegmentList({
             </>
           )}
 
-          <AiOutlineSplitCells
+          <HiOutlineArrowsPointingOut
             size={22}
             title={actionTitle(t('Split segment at cursor'), 'splitCurrentSegment')}
             role="button"
@@ -479,7 +478,7 @@ function SegmentList({
           />
 
           {!invertCutSegments && (
-            <FaRegCheckCircle
+            <HiOutlineCheckCircle
               size={22}
               title={actionTitle(t('Invert segment selection'), 'invertSelectedSegments')}
               role="button"
@@ -619,7 +618,7 @@ function SegmentList({
 
             <Dialog.ButtonRow>
               <DialogButton onClick={onSegmentTagsConfirm} disabled={editingTag != null} primary>
-                <FaSave style={{ verticalAlign: 'baseline', fontSize: '.8em', marginRight: '.3em' }} />
+                <HiOutlineArrowDownTray style={{ verticalAlign: 'baseline', fontSize: '.8em', marginRight: '.3em' }} />
                 {t('Save')}
               </DialogButton>
             </Dialog.ButtonRow>
@@ -639,7 +638,7 @@ function SegmentList({
         <div style={{ padding: '.2em .5em', color: 'var(--gray-12)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '.2em' }} className="no-user-select">
           <span style={{ fontSize: '.8em' }}>{getHeader()}</span>
 
-          <FaTimes
+          <HiOutlineXMark
             title={actionTitle(t('Close sidebar'), 'toggleSegmentsList')}
             style={{ fontSize: '1.1em', verticalAlign: 'middle', color: 'var(--gray-11)', cursor: 'pointer', padding: '.2em .3em' }}
             role="button"

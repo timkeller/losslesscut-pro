@@ -1,7 +1,6 @@
 import type { CSSProperties, MouseEventHandler } from 'react';
 import { forwardRef } from 'react';
-import { FiScissors } from 'react-icons/fi';
-import { FaFileExport } from 'react-icons/fa';
+import { HiOutlineArrowUpOnSquare, HiOutlineScissors } from 'react-icons/hi2';
 import { useTranslation } from 'react-i18next';
 
 import { primaryColor } from '../colors';
@@ -24,7 +23,7 @@ const ExportButton = forwardRef<HTMLButtonElement, Props>(({
   onClick,
   style,
 }, ref) => {
-  const CutIcon = areWeCutting ? FiScissors : FaFileExport;
+  const CutIcon = areWeCutting ? HiOutlineScissors : HiOutlineArrowUpOnSquare;
 
   const { t } = useTranslation();
 

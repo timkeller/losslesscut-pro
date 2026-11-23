@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FaBan, FaFileExport } from 'react-icons/fa';
+import { HiOutlineArrowUpOnSquare, HiOutlineNoSymbol } from 'react-icons/hi2';
 
 import useUserSettings from '../hooks/useUserSettings';
 import Button from './Button';
@@ -10,7 +10,7 @@ function AutoExportToggler() {
   const { t } = useTranslation();
   const { autoExportExtraStreams, setAutoExportExtraStreams } = useUserSettings();
 
-  const Icon = autoExportExtraStreams ? FaFileExport : FaBan;
+  const Icon = autoExportExtraStreams ? HiOutlineArrowUpOnSquare : HiOutlineNoSymbol;
 
   return (
     <Button style={{ padding: '0.3em 1em' }} onClick={() => setAutoExportExtraStreams(!autoExportExtraStreams)}>
