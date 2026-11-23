@@ -1,13 +1,12 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { memo, useCallback, useEffect, useRef } from 'react';
-import { HiOutlineCog6Tooth, HiOutlineFunnel, HiOutlineListBullet, HiOutlineLockClosed, HiOutlineLockOpen, HiOutlineMoon, HiOutlineSun } from 'react-icons/hi2';
+import { HiOutlineCog6Tooth, HiOutlineFolder, HiOutlineFunnel, HiOutlineListBullet, HiOutlineLockClosed, HiOutlineLockOpen, HiOutlineMoon, HiOutlinePlay, HiOutlineSun } from 'react-icons/hi2';
 import { useTranslation } from 'react-i18next';
-import Button from './components/Button';
+import ToolButton, { ToolGroup } from './components/ToolButton';
 
 import ExportModeButton from './components/ExportModeButton';
 
-import { withBlur } from './util';
-import { primaryTextColor, controlsBackground, darkModeTransition } from './colors';
+import { controlsBackground, darkModeTransition } from './colors';
 import useUserSettings from './hooks/useUserSettings';
 import useActionTitle from './hooks/useActionTitle';
 import styles from './TopMenu.module.css';
@@ -17,8 +16,9 @@ import OutDirSelector from './components/OutDirSelector';
 const { stat } = window.require('node:fs/promises');
 const { webUtils } = window.require('electron');
 
-const outFmtStyle = { maxWidth: 100 };
-const exportModeStyle = { flexGrow: 0, flexBasis: 140 };
+const outFmtStyle = { width: 170 };
+const exportModeStyle = { width: 140 };
+const gapStyle = { width: 8, flexShrink: 0 };
 
 function TopMenu({
   filePath,
@@ -58,17 +58,6 @@ function TopMenu({
 
   const onOutFormatLockedClick = useCallback(() => setOutFormatLocked((v) => (v ? undefined : fileFormat)), [fileFormat, setOutFormatLocked]);
 
-  const showClearWorkingDirButton = Boolean(customOutDir);
-
-  function renderFormatLock() {
-    const Icon = outFormatLocked ? HiOutlineLockClosed : HiOutlineLockOpen;
-    return (
-      <Button style={{ marginRight: '.7em' }}>
-        <Icon onClick={onOutFormatLockedClick} title={t('Lock/unlock output format')} style={{ fontSize: '.8em', color: outFormatLocked ? primaryTextColor : undefined }} />
-      </Button>
-    );
-  }
-
   // Convenience for drag and drop: https://github.com/mifi/lossless-cut/issues/2147
   useEffect(() => {
     async function onDrop(ev: DragEvent) {
@@ -86,66 +75,46 @@ function TopMenu({
   }, [setCustomOutDir]);
 
   return (
-    <div
-      className={`no-user-select ${styles['wrapper']}`}
-      style={{ background: controlsBackground, transition: darkModeTransition, display: 'flex', alignItems: 'center', padding: '.3em .3em', gap: '.3em', justifyContent: 'space-between', flexWrap: 'wrap' }}
-    >
+    <div className={`no-user-select ${styles['wrapper']}`} style={{ background: controlsBackground, transition: darkModeTransition }}>
       {filePath && (
-        <>
-          <Button onClick={withBlur(() => setStreamsSelectorShown(true))}>
-            <HiOutlineListBullet style={{ fontSize: '.7em', marginRight: '.5em' }} />
-            {t('Tracks')} ({numStreamsToCopy}/{numStreamsTotal})
-          </Button>
-
+        <ToolGroup>
+          <ToolButton icon={HiOutlineListBullet} title={t('Tracks')} onClick={() => setStreamsSelectorShown(true)}>
+            {t('Tracks')} <span style={{ fontFamily: 'var(--nn-font-mono)', color: 'var(--nn-ink3)' }}>{numStreamsToCopy}/{numStreamsTotal}</span>
+          </ToolButton>
+          <ToolButton icon={HiOutlineFunnel} active={enabledStreamsFilter != null} title={t('Filter tracks')} onClick={changeEnabledStreamsFilter}>
+            {enabledStreamsFilter == null ? t('Filter tracks') : undefined}
+          </ToolButton>
           {enabledStreamsFilter != null && (
-            <Button
-              onClick={withBlur(() => applyEnabledStreamsFilter())}
-              title={actionTitle(t('Toggle tracks using current filter'), 'toggleStripCurrentFilter')}
-            >
-              <HiOutlineFunnel
-                style={{ fontSize: '.8em', verticalAlign: 'middle' }}
-              />
-            </Button>
+            <ToolButton icon={HiOutlinePlay} title={actionTitle(t('Toggle tracks using current filter'), 'toggleStripCurrentFilter')} onClick={() => applyEnabledStreamsFilter()} />
           )}
-
-          <Button
-            onClick={changeEnabledStreamsFilter}
-          >
-            {enabledStreamsFilter == null && <HiOutlineFunnel style={{ fontSize: '.7em', marginRight: '.4em' }} />}
-            {t('Filter tracks')}
-          </Button>
-        </>
+        </ToolGroup>
       )}
 
       <div style={{ flexGrow: 1 }} />
 
       <OutDirSelector>
-        <Button
-          ref={workingDirButtonRef}
-          title={customOutDir}
-          style={{ paddingLeft: showClearWorkingDirButton ? '.4em' : undefined }}
-        >
+        <ToolButton ref={workingDirButtonRef} boxed icon={HiOutlineFolder} title={customOutDir ?? t('Working dir unset')} active={customOutDir != null}>
           {t(customOutDir ? 'Working dir set' : 'Working dir unset')}
-        </Button>
+        </ToolButton>
       </OutDirSelector>
 
       {renderOutFmt(outFmtStyle)}
 
-      {!simpleMode && (isCustomFormatSelected || outFormatLocked) && renderFormatLock()}
+      {!simpleMode && (isCustomFormatSelected || outFormatLocked) && (
+        <ToolButton icon={outFormatLocked ? HiOutlineLockClosed : HiOutlineLockOpen} active={Boolean(outFormatLocked)} title={t('Lock/unlock output format')} onClick={onOutFormatLockedClick} />
+      )}
 
       {filePath && (
         <ExportModeButton selectedSegments={selectedSegments} style={exportModeStyle} />
       )}
 
+      <div style={gapStyle} />
+
       {!simpleMode && (
-        <Button onClick={toggleDarkMode} title={actionTitle(t('Toggle dark mode'), 'toggleDarkMode')}>
-          <DarkMode style={{ verticalAlign: 'middle', fontSize: '.9em' }} />
-        </Button>
+        <ToolButton icon={DarkMode} title={actionTitle(t('Toggle dark mode'), 'toggleDarkMode')} onClick={toggleDarkMode} />
       )}
 
-      <Button onClick={toggleSettings} title={actionTitle(t('Settings'), 'toggleSettings')}>
-        <HiOutlineCog6Tooth style={{ fontSize: '1em', verticalAlign: 'bottom' }} />
-      </Button>
+      <ToolButton icon={HiOutlineCog6Tooth} title={actionTitle(t('Settings'), 'toggleSettings')} onClick={toggleSettings} />
     </div>
   );
 }

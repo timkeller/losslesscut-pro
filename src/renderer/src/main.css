@@ -96,11 +96,12 @@ code.highlighted {
 }
 
 .segment-list-entry .selected {
-  display: none;
+  visibility: hidden;
 }
 
-.segment-list-entry:hover .selected {
-  display: inherit;
+.segment-list-entry:hover .selected,
+.segment-list-entry .selected:focus-visible {
+  visibility: visible;
 }
 
 .button-unstyled {

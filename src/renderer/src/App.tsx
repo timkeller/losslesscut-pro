@@ -2725,7 +2725,6 @@ function App() {
                     <BottomBar
                       zoom={zoom}
                       setZoom={zoomAbs}
-                      timelineToggleComfortZoom={timelineToggleComfortZoom}
                       hasVideo={hasVideo}
                       isRotationSet={isRotationSet}
                       rotation={rotation}

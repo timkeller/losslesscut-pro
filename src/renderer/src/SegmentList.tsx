@@ -23,15 +23,9 @@ import type { ContextMenuTemplate, DefiniteSegmentBase, FormatTimecode, GetFrame
 import type { UseSegments } from './hooks/useSegments';
 import * as Dialog from './components/Dialog';
 import { DialogButton } from './components/Button';
+import ToolButton, { ToolGroup } from './components/ToolButton';
 import getSwal from './swal';
 
-
-const buttonBaseStyle: CSSProperties = {
-  margin: '0 3px', borderRadius: 'var(--nn-radius)', color: 'var(--nn-ink)', border: '1px solid var(--nn-line2)', cursor: 'pointer', userSelect: 'none',
-};
-
-const disabledButtonStyle = { color: 'var(--nn-ink3)', backgroundColor: 'transparent' };
-const neutralButtonColor = 'var(--nn-bar2)';
 
 // eslint-disable-next-line react/display-name
 const Segment = memo(({
@@ -184,7 +178,7 @@ const Segment = memo(({
 
   const CheckIcon = selected ? HiOutlineCheckCircle : HiOutlineMinusCircle;
 
-  const onToggleSegmentSelectedClick = useCallback<MouseEventHandler>((e) => {
+  const onToggleSegmentSelectedClick = useCallback<MouseEventHandler<HTMLButtonElement>>((e) => {
     e.stopPropagation();
     onToggleSegmentSelected(seg);
   }, [onToggleSegmentSelected, seg]);
@@ -226,7 +220,7 @@ const Segment = memo(({
       transform: CSS.Transform.toString(sortable.transform),
       transition: transitions.length > 0 ? transitions.join(', ') : undefined,
       background: 'var(--gray-1)',
-      border: `1px solid ${isActive ? 'var(--gray-10)' : 'transparent'}`,
+      border: `1px solid ${isActive ? 'var(--nn-azure)' : 'transparent'}`,
       borderRadius: 'var(--nn-radius)',
       opacity: !selected && !invertCutSegments ? 0.5 : undefined,
     };
@@ -282,8 +276,8 @@ const Segment = memo(({
       )}
 
       {!invertCutSegments && selected != null && (
-        <div style={{ position: 'absolute', right: 3, bottom: 3 }}>
-          <CheckIcon className="selected" color="var(--gray-12)" onClick={onToggleSegmentSelectedClick} />
+        <div style={{ position: 'absolute', right: 2, bottom: 2 }}>
+          <ToolButton icon={CheckIcon} className="selected" active={selected} aria-label={t('Include this segment in export')} title={t('Include this segment in export')} onClick={onToggleSegmentSelectedClick} />
         </div>
       )}
     </div>
@@ -426,59 +420,25 @@ function SegmentList({
   function renderFooter() {
     return (
       <>
-        <div style={{ display: 'flex', padding: '5px 0', alignItems: 'center', justifyContent: 'center', borderBottom: '1px solid var(--gray-6)' }}>
-          <HiOutlinePlus
-            style={{ ...buttonBaseStyle, background: neutralButtonColor }}
-            role="button"
-            title={actionTitle(t('Add segment'), 'addSegment')}
-            onClick={addSegment}
-          />
-
-          <HiOutlineMinus
-            style={{ ...buttonBaseStyle, ...(cutSegments.length > 0 ? { backgroundColor: neutralButtonColor } : disabledButtonStyle) }}
-            role="button"
-            title={actionTitle(t('Remove cutpoint from segment {{segmentNumber}}', { segmentNumber: currentSegIndex + 1 }), 'removeCurrentCutpoint')}
-            onClick={() => removeSegment(currentSegIndex)}
-          />
-
-          {!invertCutSegments && !simpleMode && (
-            <>
-              <HiOutlineBarsArrowDown
-                title={actionTitle(t('Change segment order'), 'reorderSegsByStartTime')}
-                role="button"
-                style={{ ...buttonBaseStyle, padding: 4, ...(cutSegments.length >= 2 ? { backgroundColor: neutralButtonColor } : disabledButtonStyle) }}
-                onClick={() => onReorderSegs(currentSegIndex)}
-              />
-
-              <HiOutlineTag
-                title={actionTitle(t('Label segment'), 'labelCurrentSegment')}
-                role="button"
-                style={{ ...buttonBaseStyle, padding: 4, ...(cutSegments.length > 0 ? { backgroundColor: neutralButtonColor } : disabledButtonStyle) }}
-                onClick={() => onLabelSegment(currentSegIndex)}
-              />
-            </>
-          )}
-
-          <HiOutlineArrowsPointingOut
-            title={actionTitle(t('Split segment at cursor'), 'splitCurrentSegment')}
-            role="button"
-            style={{ ...buttonBaseStyle, padding: 1, ...(firstSegmentAtCursor ? { backgroundColor: neutralButtonColor } : disabledButtonStyle) }}
-            onClick={splitCurrentSegment}
-          />
+        <div style={{ display: 'flex', padding: '4px 6px', alignItems: 'center', justifyContent: 'center', borderTop: '1px solid var(--nn-line2)' }}>
+          <ToolGroup>
+            <ToolButton icon={HiOutlinePlus} title={actionTitle(t('Add segment'), 'addSegment')} onClick={addSegment} />
+            <ToolButton icon={HiOutlineMinus} disabled={cutSegments.length === 0} title={actionTitle(t('Remove cutpoint from segment {{segmentNumber}}', { segmentNumber: currentSegIndex + 1 }), 'removeCurrentCutpoint')} onClick={() => removeSegment(currentSegIndex)} />
+            <ToolButton icon={HiOutlineArrowsPointingOut} disabled={!firstSegmentAtCursor} title={actionTitle(t('Split segment at cursor'), 'splitCurrentSegment')} onClick={splitCurrentSegment} />
+          </ToolGroup>
 
           {!invertCutSegments && (
-            <HiOutlineCheckCircle
-              title={actionTitle(t('Invert segment selection'), 'invertSelectedSegments')}
-              role="button"
-              style={{ ...buttonBaseStyle, padding: 1, ...(cutSegments.length > 0 ? { backgroundColor: neutralButtonColor } : disabledButtonStyle) }}
-              onClick={onInvertSelectedSegments}
-            />
+            <ToolGroup style={{ marginLeft: 8 }}>
+              {!simpleMode && <ToolButton icon={HiOutlineBarsArrowDown} disabled={cutSegments.length < 2} title={actionTitle(t('Change segment order'), 'reorderSegsByStartTime')} onClick={() => onReorderSegs(currentSegIndex)} />}
+              {!simpleMode && <ToolButton icon={HiOutlineTag} disabled={cutSegments.length === 0} title={actionTitle(t('Label segment'), 'labelCurrentSegment')} onClick={() => onLabelSegment(currentSegIndex)} />}
+              <ToolButton icon={HiOutlineCheckCircle} disabled={cutSegments.length === 0} title={actionTitle(t('Invert segment selection'), 'invertSelectedSegments')} onClick={onInvertSelectedSegments} />
+            </ToolGroup>
           )}
         </div>
 
-        <div style={{ padding: '5px 10px', boxSizing: 'border-box', borderBottom: '1px solid var(--gray-6)', borderTop: '1px solid var(--gray-6)', display: 'flex', justifyContent: 'space-between', fontSize: '.8em' }}>
+        <div style={{ padding: '4px 10px', boxSizing: 'border-box', borderTop: '1px solid var(--nn-line2)', display: 'flex', justifyContent: 'space-between', fontSize: 12, lineHeight: '16px' }}>
           <div>{t('Segments total:')}</div>
-          <div>{formatTimecode({ seconds: segmentsTotal })}</div>
+          <div style={{ fontFamily: 'var(--nn-font-mono)', color: 'var(--nn-ink)' }}>{formatTimecode({ seconds: segmentsTotal })}</div>
         </div>
       </>
     );
@@ -623,15 +583,10 @@ function SegmentList({
         exit={{ x: width }}
         transition={springAnimation}
       >
-        <div style={{ padding: '.2em .5em', color: 'var(--gray-12)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '.2em' }} className="no-user-select">
-          <span style={{ fontSize: '.8em' }}>{getHeader()}</span>
+        <div style={{ padding: '4px 6px 4px 10px', color: 'var(--nn-ink)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 4, borderBottom: '1px solid var(--nn-line2)' }} className="no-user-select">
+          <span style={{ fontSize: 12, fontWeight: 600 }}>{getHeader()}</span>
 
-          <HiOutlineXMark
-            title={actionTitle(t('Close sidebar'), 'toggleSegmentsList')}
-            style={{ fontSize: '1.1em', verticalAlign: 'middle', color: 'var(--gray-11)', cursor: 'pointer', padding: '.2em .3em' }}
-            role="button"
-            onClick={toggleSegmentsList}
-          />
+          <ToolButton icon={HiOutlineXMark} title={actionTitle(t('Close sidebar'), 'toggleSegmentsList')} onClick={toggleSegmentsList} />
         </div>
 
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd} onDragStart={handleDragStart} modifiers={[restrictToVerticalAxis]}>

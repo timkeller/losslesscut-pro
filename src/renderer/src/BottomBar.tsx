@@ -27,14 +27,13 @@ const zoomOptions = Array.from({ length: 13 }, (_unused, z) => 2 ** z);
 
 const barStyle: CSSProperties = { display: 'flex', flexDirection: 'column', gap: 4, padding: '4px 6px' };
 const rowStyle: CSSProperties = { display: 'flex', alignItems: 'center', gap: 4, minHeight: 26 };
-const sideStyle: CSSProperties = { display: 'flex', alignItems: 'center', flex: '1 1 0', minWidth: 0 };
+const sideStyle: CSSProperties = { display: 'flex', alignItems: 'center', flex: '1 1 0', minWidth: 0, overflow: 'hidden' };
 const centerStyle: CSSProperties = { display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 };
 const groupGapStyle: CSSProperties = { width: 8, flexShrink: 0 };
-const playheadStyle: CSSProperties = { fontFamily: 'var(--nn-font-mono)', fontSize: 16, lineHeight: '24px', color: 'var(--nn-ink)', whiteSpace: 'nowrap' };
+const playheadStyle: CSSProperties = { fontFamily: 'var(--nn-font-mono)', fontSize: 16, lineHeight: '24px', color: 'var(--nn-ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' };
 const playheadMetaStyle: CSSProperties = { fontSize: 12, color: 'var(--nn-ink3)', marginLeft: 8 };
 const durationStyle: CSSProperties = { fontFamily: 'var(--nn-font-mono)', fontSize: 12, color: 'var(--nn-ink3)', minWidth: 64, textAlign: 'center' };
 const segCounterStyle: CSSProperties = { fontFamily: 'var(--nn-font-mono)', fontSize: 12, color: 'var(--nn-ink2)', padding: '0 8px', lineHeight: '22px', whiteSpace: 'nowrap' };
-const readoutStyle: CSSProperties = { fontFamily: 'var(--nn-font-mono)', fontSize: 12, padding: '0 4px', whiteSpace: 'nowrap' };
 
 
 // eslint-disable-next-line react/display-name
@@ -227,7 +226,7 @@ const CutTimeInput = memo(({ disabled, cutTime, setCutTime, startTimeOffset, see
 });
 
 function BottomBar({
-  zoom, setZoom, timelineToggleComfortZoom,
+  zoom, setZoom,
   isRotationSet, rotation, areWeCutting, increaseRotation,
   captureSnapshot, onExportPress, segmentsToExport, hasVideo,
   seekAbs, currentSegIndexSafe, cutSegments, currentCutSeg, setCutStart, setCutEnd,
@@ -242,7 +241,6 @@ function BottomBar({
 }: {
   zoom: number,
   setZoom: (fn: (z: number) => number) => void,
-  timelineToggleComfortZoom: () => void,
   isRotationSet: boolean,
   rotation: number,
   areWeCutting: boolean,
@@ -341,6 +339,7 @@ function BottomBar({
               f{displayTimeFrameCount ?? 0}
               {isZoomed && ` · ${Math.round((displayTime / fileDurationNonZero) * 100)}%`}
             </span>
+            <span title={t('Playback rate')} style={{ ...playheadMetaStyle, color: playbackRate === 1 ? 'var(--nn-ink3)' : 'var(--nn-risk)' }}>{playbackRate.toFixed(1)}×</span>
           </div>
         </div>
 
@@ -414,17 +413,14 @@ function BottomBar({
 
             <div style={groupGapStyle} />
 
-            <ToolButton mono title={t('Zoom')} onClick={timelineToggleComfortZoom}>{Math.floor(zoom)}×</ToolButton>
-            <Select style={{ width: '5.5em', height: 24 }} value={zoomOptions.includes(zoom) ? zoom.toString() : ''} title={t('Zoom')} onChange={withBlur((e) => setZoom(() => parseInt(e.target.value, 10)))}>
-              <option key="" value="" disabled>{t('Zoom')}</option>
+            <Select style={{ width: 64, fontFamily: 'var(--nn-font-mono)' }} value={String(zoom)} title={t('Zoom')} onChange={withBlur((e) => setZoom(() => parseInt(e.target.value, 10)))}>
+              {!zoomOptions.includes(zoom) && <option value={String(zoom)}>{Math.floor(zoom)}×</option>}
               {zoomOptions.map((val) => (
-                <option key={val} value={String(val)}>{t('Zoom')} {val}x</option>
+                <option key={val} value={String(val)}>{val}×</option>
               ))}
             </Select>
 
             <div style={groupGapStyle} />
-
-            <span title={t('Playback rate')} style={{ ...readoutStyle, color: playbackRate === 1 ? 'var(--nn-ink3)' : 'var(--nn-risk)' }}>{playbackRate.toFixed(1)}×</span>
 
             {detectedFps != null && (
               <ToolButton mono icon={HiOutlineFilm} title={t('Change FPS')} onClick={handleChangePlaybackRateClick}>{(detectedFps * outputPlaybackRate).toFixed(3)} fps</ToolButton>

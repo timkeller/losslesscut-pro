@@ -1,14 +1,18 @@
+/* Same height and border as ToolButton */
 .select {
   appearance: none;
+  box-sizing: border-box;
   font: inherit;
-  line-height: 1.2;
-  font-size: .8em;
-  background-color: var(--gray-3);
-  color: var(--gray-12);
+  font-size: 12px;
+  line-height: 20px;
+  height: 24px;
+  background-color: var(--nn-app);
+  color: var(--nn-ink);
   border-radius: var(--nn-radius);
-  padding: 0 1.4em 0 .3em;
-  outline: .05em solid var(--gray-8);
-  border: .05em solid var(--gray-7);
+  padding: 0 20px 0 6px;
+  outline: none;
+  border: 1px solid var(--nn-line2);
+  cursor: pointer;
 
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b515c' stroke-width='1.5'><path stroke-linecap='round' stroke-linejoin='round' d='m19.5 8.25-7.5 7.5-7.5-7.5'/></svg>");
   background-repeat: no-repeat;
@@ -17,7 +21,17 @@
 }
 
 .select:hover {
-  filter: brightness(1.2);
+  border-color: var(--nn-line3);
+}
+
+.select:focus-visible {
+  outline: 1px solid var(--nn-azure);
+  outline-offset: -1px;
+}
+
+.select:disabled {
+  opacity: .4;
+  cursor: default;
 }
 
 :global(.dark-theme) .select {
