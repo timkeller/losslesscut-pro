@@ -6,7 +6,6 @@
   "(data tracks such as GoPro GPS, telemetry etc. are not copied over by default because ffmpeg cannot cut them, thus they will cause the media duration to stay the same after cutting video/audio)": "(data tracks such as GoPro GPS, telemetry etc. are not copied over by default because ffmpeg cannot cut them, thus they will cause the media duration to stay the same after cutting video/audio)",
   "(detected)": "(detected)",
   "{{appStoreType}} edition, based on GitHub v{{appVersion}}": "{{appStoreType}} edition, based on GitHub v{{appVersion}}",
-  "{{durationMsFormatted}} ms": "{{durationMsFormatted}} ms",
   "{{frameCount}} frames": "{{frameCount}} frames",
   "{{numFrames}} frames_one": "{{numFrames}} frames",
   "{{numFrames}} frames_other": "{{numFrames}} frames",

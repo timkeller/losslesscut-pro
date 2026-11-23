@@ -1,7 +1,6 @@
 import type { SetStateAction, Dispatch, MouseEventHandler, CSSProperties } from 'react';
 import { memo, useMemo, useRef, useCallback, useState, useEffect } from 'react';
 import { HiOutlineArrowDownTray, HiOutlineArrowsPointingOut, HiOutlineArrowsRightLeft, HiOutlineBarsArrowDown, HiOutlineCheckCircle, HiOutlineMinus, HiOutlineMinusCircle, HiOutlinePlus, HiOutlineTag, HiOutlineXMark } from 'react-icons/hi2';
-import { motion } from 'motion/react';
 import { useTranslation, Trans } from 'react-i18next';
 import type { DragEndEvent, DragStartEvent, UniqueIdentifier } from '@dnd-kit/core';
 import { DndContext, closestCenter, PointerSensor, useSensor, useSensors, DragOverlay } from '@dnd-kit/core';
@@ -150,22 +149,22 @@ const Segment = memo(({
   const duration = useMemo(() => (seg.end == null ? undefined : seg.end - seg.start), [seg]);
   const estimatedSize = useMemo(() => getSegEstimatedSize(seg), [getSegEstimatedSize, seg]);
 
-  const timeStr = useMemo(() => (
-    seg.end == null
-      ? formatTimecode({ seconds: seg.start })
-      : `${formatTimecode({ seconds: seg.start })} - ${formatTimecode({ seconds: seg.end })}`
-  ), [formatTimecode, seg]);
+  const timeStr = useMemo(() => {
+    // Drop an empty hours field, so the range fits the sidebar
+    const fmt = (seconds: number) => formatTimecode({ seconds }).replace(/^00:/, '');
+    return seg.end == null ? fmt(seg.start) : `${fmt(seg.start)} – ${fmt(seg.end)}`;
+  }, [formatTimecode, seg]);
 
   function renderNumber() {
     if (invertCutSegments || !('segColorIndex' in seg)) {
-      return <HiOutlineArrowDownTray style={{ color: saveColor, marginRight: '.2em', verticalAlign: 'middle' }} size={14} />;
+      return <HiOutlineArrowDownTray style={{ color: saveColor, marginRight: 6, flexShrink: 0 }} size={14} />;
     }
 
     const segColor = getSegColor(seg);
 
 
     return (
-      <b style={{ color: 'white', padding: '0 .3em', marginRight: '.3em', marginLeft: '-.23em', background: segColor.string(), border: `1px solid ${isActive ? 'var(--nn-azure)' : 'transparent'}`, borderRadius: 'var(--nn-radius)', fontSize: '.7em' }}>
+      <b style={{ color: 'white', minWidth: 18, padding: '0 4px', boxSizing: 'border-box', textAlign: 'center', marginRight: 6, flexShrink: 0, whiteSpace: 'nowrap', background: segColor.string(), borderRadius: 'var(--nn-radius)', fontSize: 11, lineHeight: '16px', fontWeight: 600 }}>
         {index + 1}
       </b>
     );
@@ -212,14 +211,14 @@ const Segment = memo(({
     ];
     return {
       visibility: sortable.isDragging ? 'hidden' : undefined,
-      padding: '3px 5px',
-      margin: '1px 0',
+      padding: '6px 8px',
+      margin: '2px 0',
       boxSizing: 'border-box',
       originY: 0,
       position: 'relative',
       transform: CSS.Transform.toString(sortable.transform),
       transition: transitions.length > 0 ? transitions.join(', ') : undefined,
-      background: 'var(--gray-1)',
+      background: isActive ? 'var(--nn-sel)' : 'var(--nn-panel)',
       border: `1px solid ${isActive ? 'var(--nn-azure)' : 'transparent'}`,
       borderRadius: 'var(--nn-radius)',
       opacity: !selected && !invertCutSegments ? 0.5 : undefined,
@@ -245,34 +244,25 @@ const Segment = memo(({
         {...sortable.listeners}
         role="button"
         tabIndex={-1}
-        style={{ cursor, color: 'var(--gray-12)', marginBottom: duration != null ? '.1em' : undefined, display: 'flex', alignItems: 'center', height: '1em' }}
+        style={{ cursor, color: 'var(--nn-ink)', display: 'flex', alignItems: 'center', height: 16 }}
         onClick={handleDraggableClick}
       >
         {renderNumber()}
-        <span style={{ cursor, fontSize: `${Math.min(1, 26 / timeStr.length) * 0.75}em`, whiteSpace: 'nowrap' }}>{timeStr}</span>
+        <span style={{ cursor, fontFamily: 'var(--nn-font-mono)', fontSize: 12, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{timeStr}</span>
       </div>
 
-      {'name' in seg && seg.name && <span style={{ fontSize: '.75em', color: 'var(--nn-ink2)', marginRight: '.3em' }}>{seg.name}</span>}
+      {'name' in seg && seg.name && <div style={{ fontSize: 12, lineHeight: '16px', color: 'var(--nn-ink)', marginTop: 2 }}>{seg.name}</div>}
       {Object.entries(tags).map(([name, value]) => (
-        <span style={{ fontSize: '.7em', backgroundColor: 'var(--gray-5)', color: 'var(--gray-12)', borderRadius: 'var(--nn-radius)', padding: '0 .2em', marginRight: '.1em' }} key={name}>{name}:<b>{value}</b></span>
+        <span style={{ fontSize: 11, lineHeight: '16px', border: '1px solid var(--nn-line2)', color: 'var(--nn-ink2)', padding: '0 4px', marginRight: 4, display: 'inline-block', marginTop: 2 }} key={name}>{name}:<b>{value}</b></span>
       ))}
 
       {duration != null && (
-        <>
-          <div style={{ fontSize: '.75em' }}>
-            {t('Duration')} {formatTimecode({ seconds: duration, shorten: true })}
-          </div>
-          <div style={{ fontSize: '.75em' }}>
-            <Trans>{{ durationMsFormatted: Math.floor(duration * 1000) }} ms</Trans>
-            <span>, <Trans>{{ frameCount: (duration && getFrameCount(duration)) ?? '?' }} frames</Trans></span>
-            {estimatedSize != null && (
-              <span style={{ fontSize: '.9em' }}>
-                , ~{prettyBytes(estimatedSize, { space: false, maximumFractionDigits: 1, minimumFractionDigits: 0 })}
-              </span>
-            )}
-
-          </div>
-        </>
+        <div style={{ display: 'flex', fontSize: 11, lineHeight: '16px', marginTop: 2, paddingLeft: 24, paddingRight: 24, whiteSpace: 'nowrap', overflow: 'hidden' }} title={`${Math.floor(duration * 1000)} ms, ${t('{{frameCount}} frames', { frameCount: (duration && getFrameCount(duration)) ?? '?' })}`}>
+          <span style={{ fontFamily: 'var(--nn-font-mono)', color: 'var(--nn-ink2)' }}>{formatTimecode({ seconds: duration, shorten: true })}</span>
+          {estimatedSize != null && (
+            <span style={{ marginLeft: 'auto', paddingLeft: 8, color: 'var(--nn-ink3)' }}>~{prettyBytes(estimatedSize, { maximumFractionDigits: 1, minimumFractionDigits: 0 })}</span>
+          )}
+        </div>
       )}
 
       {!invertCutSegments && selected != null && (
@@ -369,7 +359,7 @@ function SegmentList({
   const { t } = useTranslation();
   const [draggingId, setDraggingId] = useState<UniqueIdentifier | undefined>();
 
-  const { invertCutSegments, simpleMode, springAnimation } = useUserSettings();
+  const { invertCutSegments, simpleMode } = useUserSettings();
   const actionTitle = useActionTitle();
 
 
@@ -576,12 +566,8 @@ function SegmentList({
         </Dialog.Portal>
       </Dialog.Root>
 
-      <motion.div
-        style={{ width, background: controlsBackground, borderLeft: '1px solid var(--gray-7)', color: 'var(--gray-11)', transition: darkModeTransition, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}
-        initial={{ x: width }}
-        animate={{ x: 0 }}
-        exit={{ x: width }}
-        transition={springAnimation}
+      <div
+        style={{ width, background: controlsBackground, borderLeft: '1px solid var(--nn-line2)', color: 'var(--nn-ink2)', transition: darkModeTransition, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}
       >
         <div style={{ padding: '4px 6px 4px 10px', color: 'var(--nn-ink)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 4, borderBottom: '1px solid var(--nn-line2)' }} className="no-user-select">
           <span style={{ fontSize: 12, fontWeight: 600 }}>{getHeader()}</span>
@@ -631,7 +617,7 @@ function SegmentList({
         )}
 
         {renderFooter()}
-      </motion.div>
+      </div>
     </>
   );
 }

@@ -27,7 +27,7 @@ import OutDirSelector from './OutDirSelector.js';
 
 const Button = ({ style, ...props }: ButtonProps) => <ButtonRaw style={{ padding: '.5em .9em', ...style }} {...props} />;
 
-const Select = ({ style, ...props }: SelectProps) => <SelectRaw style={{ padding: '.5em 1.9em .5em .9em', maxWidth: '15em', ...style }} {...props} />;
+const Select = ({ style, ...props }: SelectProps) => <SelectRaw style={{ maxWidth: '15em', ...style }} {...props} />;
 
 
 const KeyCell = (props: TdHTMLAttributes<HTMLTableCellElement>) => <td {...props} />;
@@ -120,7 +120,7 @@ function Settings({
         <Row>
           <KeyCell><HiOutlineGlobeAlt style={{ verticalAlign: 'middle', fontSize: '1.2em', marginRight: '.3em' }} /> App language</KeyCell>
           <td>
-            <Select value={language ?? ''} onChange={onLangChange} style={{ fontSize: '1em' }}>
+            <Select value={language ?? ''} onChange={onLangChange}>
               <option key="" value="">{t('System language')}</option>
               {Object.keys(langNames).map((lang) => <option key={lang} value={lang}>{langNames[lang as keyof typeof langNames]}</option>)}
             </Select>
