@@ -3,7 +3,7 @@ import { memo, useRef, useState, useMemo, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import invariant from 'tiny-invariant';
 import { motion } from 'motion/react';
-import { FaCheck, FaChevronDown, FaClipboard, FaClipboardList, FaClone, FaCopy, FaEdit, FaInfo, FaPlus, FaTrash, FaUndo } from 'react-icons/fa';
+import { HiOutlineArrowUturnLeft, HiOutlineCheck, HiOutlineChevronDown, HiOutlineClipboard, HiOutlineClipboardDocumentList, HiOutlineDocumentDuplicate, HiOutlineInformationCircle, HiOutlinePencilSquare, HiOutlinePlus, HiOutlineSquare2Stack, HiOutlineTrash } from 'react-icons/hi2';
 import { IconButton, Tooltip, Button, TextArea, DropdownMenu } from '@radix-ui/themes';
 
 import type { SegmentTags } from '../types';
@@ -222,26 +222,26 @@ function TagEditor({ existingTags = emptyObject, customTags = emptyObject, editi
 
                   {tagInfo?.[tag]?.description && !editingThis && (
                     <Tooltip content={tagInfo[tag].description}>
-                      <IconButton size="1" variant="ghost" color="gray" style={{ cursor: tagInfo[tag]?.url ? 'pointer' : undefined }} onClick={() => tagInfo[tag]?.url && mainApi.openExternal(tagInfo[tag].url)}><FaInfo /></IconButton>
+                      <IconButton size="1" variant="ghost" color="gray" style={{ cursor: tagInfo[tag]?.url ? 'pointer' : undefined }} onClick={() => tagInfo[tag]?.url && mainApi.openExternal(tagInfo[tag].url)}><HiOutlineInformationCircle /></IconButton>
                     </Tooltip>
                   )}
 
-                  <IconButton disabled={editingOther} size="1" variant="ghost" color={editingThis ? 'blue' : 'gray'} title={t('Edit')} onClick={() => onEditClick(tag)}>{editingThis ? <FaCheck /> : <FaEdit />}</IconButton>
+                  <IconButton disabled={editingOther} size="1" variant="ghost" color={editingThis ? 'blue' : 'gray'} title={t('Edit')} onClick={() => onEditClick(tag)}>{editingThis ? <HiOutlineCheck /> : <HiOutlinePencilSquare />}</IconButton>
 
                   {editingThis && thisTagNew && (
-                    <IconButton size="1" color="red" variant="ghost" title={t('Delete')} onClick={onResetClick}><FaTrash /></IconButton>
+                    <IconButton size="1" color="red" variant="ghost" title={t('Delete')} onClick={onResetClick}><HiOutlineTrash /></IconButton>
                   )}
 
                   {editingThis && !thisTagNew && (
-                    <IconButton size="1" color="red" variant="ghost" title={t('Reset')} onClick={onResetClick}><FaUndo /></IconButton>
+                    <IconButton size="1" color="red" variant="ghost" title={t('Reset')} onClick={onResetClick}><HiOutlineArrowUturnLeft /></IconButton>
                   )}
 
                   {onApplyToAll && !editingThis && (
-                    <IconButton disabled={editingOther} size="1" variant="ghost" color="gray" title={applyToAllTitle} onClick={() => onApplyToAll(tag, value ?? '')}><FaClone /></IconButton>
+                    <IconButton disabled={editingOther} size="1" variant="ghost" color="gray" title={applyToAllTitle} onClick={() => onApplyToAll(tag, value ?? '')}><HiOutlineSquare2Stack /></IconButton>
                   )}
 
                   {canDeleteExisting && !isDeletedExisting && !editingThis && existingTags[tag] != null && (
-                    <IconButton disabled={editingOther} size="1" color="red" variant="ghost" title={t('Delete')} onClick={() => onDeleteExistingClick(tag)}><FaTrash /></IconButton>
+                    <IconButton disabled={editingOther} size="1" color="red" variant="ghost" title={t('Delete')} onClick={() => onDeleteExistingClick(tag)}><HiOutlineTrash /></IconButton>
                   )}
                 </td>
               </motion.tr>
@@ -254,22 +254,22 @@ function TagEditor({ existingTags = emptyObject, customTags = emptyObject, editi
 
       <form onSubmit={onAddSubmit} style={{ opacity: canAdd ? undefined : 0.5, marginBottom: '1em', display: 'flex', alignItems: 'center' }}>
         <SuggestionTextField ref={addRef} disabled={!canAdd} value={newTagKeyInput} onValueChange={setNewTagKeyInput} suggestions={availableKeySuggestions} placeholder={addTagTitle} style={{ marginRight: '1em' }} />
-        <IconButton size="2" type="submit" disabled={!canAdd} title={addTagTitle} onClick={add}><FaPlus /></IconButton>
+        <IconButton size="2" type="submit" disabled={!canAdd} title={addTagTitle} onClick={add}><HiOutlinePlus /></IconButton>
       </form>
 
       {newTagKeyInputError && <Warning>{t('Invalid character(s) found in key')}</Warning>}
 
       <div style={{ marginBottom: '1em', display: 'flex', alignItems: 'center' }}>
         <CopyClipboardButton text={JSON.stringify(effectiveTags, null, 2)} style={{ marginRight: '.3em', verticalAlign: 'middle' }}>
-          {({ onClick }) => <Button color="gray" size="1" onClick={onClick}><FaClipboardList />{t('Copy to clipboard')}</Button>}
+          {({ onClick }) => <Button color="gray" size="1" onClick={onClick}><HiOutlineClipboardDocumentList />{t('Copy to clipboard')}</Button>}
         </CopyClipboardButton>
 
-        <Button color="gray" size="1" disabled={editingTag != null} onClick={onPasteClick} style={{ marginRight: '.3em' }}><FaClipboard />{t('Paste')}</Button>
+        <Button color="gray" size="1" disabled={editingTag != null} onClick={onPasteClick} style={{ marginRight: '.3em' }}><HiOutlineClipboard />{t('Paste')}</Button>
 
         {copyFromSources.length > 0 && (
           <DropdownMenu.Root>
             <DropdownMenu.Trigger disabled={editingTag != null}>
-              <Button color="gray" size="1"><FaCopy />{t('Copy from')}<FaChevronDown /></Button>
+              <Button color="gray" size="1"><HiOutlineDocumentDuplicate />{t('Copy from')}<HiOutlineChevronDown /></Button>
             </DropdownMenu.Trigger>
             <DropdownMenu.Content size="1" style={{ maxHeight: '20em' }}>
               {copyFromSources.map(({ key, label, metadata }) => (

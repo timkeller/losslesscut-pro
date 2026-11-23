@@ -2,7 +2,7 @@ import type { SubmitEventHandler, MouseEventHandler, ReactNode } from 'react';
 import React, { use, useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import invariant from 'tiny-invariant';
-import { FaCheckCircle, FaInfoCircle } from 'react-icons/fa';
+import { HiOutlineCheckCircle, HiOutlineInformationCircle } from 'react-icons/hi2';
 import { TextField } from '@radix-ui/themes';
 
 import * as Dialog from './Dialog';
@@ -187,9 +187,9 @@ export function useDialog() {
       width: '60em',
       children: (
         <UnorderedList>
-          <ListItem icon={<FaCheckCircle />} iconColor={hasWarnings ? warningColor : saveColor} style={{ fontWeight: 'bold' }}>{hasWarnings ? t('Export finished with warning(s)', { count: warnings.length }) : t('Export is done!')}</ListItem>
+          <ListItem icon={<HiOutlineCheckCircle />} iconColor={hasWarnings ? warningColor : saveColor} style={{ fontWeight: 'bold' }}>{hasWarnings ? t('Export finished with warning(s)', { count: warnings.length }) : t('Export is done!')}</ListItem>
           <Warnings warnings={warnings} />
-          <ListItem icon={<FaInfoCircle />}>{t('Please test the output file in your desired player/editor before you delete the source file.')}</ListItem>
+          <ListItem icon={<HiOutlineInformationCircle />}>{t('Please test the output file in your desired player/editor before you delete the source file.')}</ListItem>
           <OutputIncorrectSeeHelpMenu />
           <Notices notices={notices} />
         </UnorderedList>
@@ -205,9 +205,9 @@ export function useDialog() {
       width: '60em',
       children: (
         <UnorderedList>
-          <ListItem icon={<FaCheckCircle />} iconColor={hasWarnings ? 'warning' : 'success'} style={{ fontWeight: 'bold' }}>{hasWarnings ? t('Files merged with warning(s)', { count: warnings.length }) : t('Files merged!')}</ListItem>
+          <ListItem icon={<HiOutlineCheckCircle />} iconColor={hasWarnings ? 'warning' : 'success'} style={{ fontWeight: 'bold' }}>{hasWarnings ? t('Files merged with warning(s)', { count: warnings.length }) : t('Files merged!')}</ListItem>
           <Warnings warnings={warnings} />
-          <ListItem icon={<FaInfoCircle />}>{t('Please test the output files in your desired player/editor before you delete the source files.')}</ListItem>
+          <ListItem icon={<HiOutlineInformationCircle />}>{t('Please test the output files in your desired player/editor before you delete the source files.')}</ListItem>
           <OutputIncorrectSeeHelpMenu />
           <Notices notices={notices} />
         </UnorderedList>

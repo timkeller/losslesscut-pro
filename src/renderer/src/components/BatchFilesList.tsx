@@ -2,8 +2,7 @@ import type { DragEventHandler } from 'react';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
-import { FaTimes, FaHatWizard, FaSortAlphaDown, FaSortAlphaUp } from 'react-icons/fa';
-import { AiOutlineMergeCells } from 'react-icons/ai';
+import { HiOutlineArrowPathRoundedSquare, HiOutlineArrowsPointingIn, HiOutlineBarsArrowDown, HiOutlineBarsArrowUp, HiOutlineXMark } from 'react-icons/hi2';
 import type { DragEndEvent, DragStartEvent, UniqueIdentifier } from '@dnd-kit/core';
 import { DndContext, closestCenter, PointerSensor, useSensor, useSensors, DragOverlay } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy, arrayMove } from '@dnd-kit/sortable';
@@ -53,7 +52,7 @@ function BatchFilesList({ selectedBatchFiles, filePath, width, batchFiles, setBa
     setSortDesc(newSortDesc);
   }, [batchFiles, setBatchFiles, sortDesc]);
 
-  const SortIcon = sortDesc ? FaSortAlphaDown : FaSortAlphaUp;
+  const SortIcon = sortDesc ? HiOutlineBarsArrowDown : HiOutlineBarsArrowUp;
 
   const sensors = useSensors(useSensor(PointerSensor, {
     activationConstraint: {
@@ -92,10 +91,10 @@ function BatchFilesList({ selectedBatchFiles, filePath, width, batchFiles, setBa
       <div style={{ paddingBottom: '.5em', paddingTop: 0, paddingLeft: '.5em', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', flexWrap: 'wrap', gap: '.2em' }}>
         <div style={{ fontSize: '.8em' }}>{t('Batch file list')}{batchFiles.length > 0 && ` (${batchFiles.length})`}</div>
         <div style={{ flexGrow: 1 }} />
-        <FaHatWizard role="button" title={`${t('Convert to supported format')}...`} style={iconStyle} onClick={onBatchConvertToSupportedFormatClick} />
+        <HiOutlineArrowPathRoundedSquare role="button" title={`${t('Convert to supported format')}...`} style={iconStyle} onClick={onBatchConvertToSupportedFormatClick} />
         <SortIcon role="button" title={t('Sort items')} style={iconStyle} onClick={onSortClick} />
-        <AiOutlineMergeCells className={simpleMode ? 'export-animation' : undefined} role="button" title={`${t('Merge/concatenate files')}...`} style={{ ...iconStyle, color: 'white', background: primaryColor, borderRadius: 'var(--nn-radius)' }} onClick={onMergeFilesClick} />
-        <FaTimes role="button" title={t('Close batch')} style={{ ...iconStyle, fontSize: '1.1em', color: 'var(--gray-11)' }} onClick={closeBatch} />
+        <HiOutlineArrowsPointingIn className={simpleMode ? 'export-animation' : undefined} role="button" title={`${t('Merge/concatenate files')}...`} style={{ ...iconStyle, color: 'white', background: primaryColor, borderRadius: 'var(--nn-radius)' }} onClick={onMergeFilesClick} />
+        <HiOutlineXMark role="button" title={t('Close batch')} style={{ ...iconStyle, fontSize: '1.1em', color: 'var(--gray-11)' }} onClick={closeBatch} />
       </div>
 
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd} onDragStart={handleDragStart} modifiers={[restrictToVerticalAxis]}>

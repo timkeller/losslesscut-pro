@@ -1,7 +1,7 @@
 import type { ReactNode, SetStateAction, Dispatch } from 'react';
 import { memo, Fragment, useEffect, useMemo, useCallback, useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FaMouse, FaPlus, FaStepForward, FaStepBackward, FaUndo, FaTrash, FaSave, FaHammer } from 'react-icons/fa';
+import { HiOutlineArrowDownTray, HiOutlineArrowUturnLeft, HiOutlineBackward, HiOutlineCursorArrowRays, HiOutlineForward, HiOutlinePlus, HiOutlineTrash, HiOutlineWrench } from 'react-icons/hi2';
 import groupBy from 'lodash/groupBy';
 import orderBy from 'lodash/orderBy';
 import uniq from 'lodash/uniq';
@@ -30,7 +30,7 @@ type ActionsMap = Record<KeyboardAction, { name: string, category?: Category, be
 
 const renderKeys = (keys: string[]) => keys.map((key, i) => (
   <Fragment key={key}>
-    {i > 0 && <FaPlus style={{ verticalAlign: 'middle', fontSize: '.4em', opacity: 0.8, marginLeft: '.4em', marginRight: '.4em' }} />}
+    {i > 0 && <HiOutlinePlus style={{ verticalAlign: 'middle', fontSize: '.4em', opacity: 0.8, marginLeft: '.4em', marginRight: '.4em' }} />}
     <Kbd code={key} />
   </Fragment>
 ));
@@ -122,13 +122,13 @@ const CreateBinding = memo(({
           <div style={{ marginBottom: '1em', display: 'flex', gap: '.5em', flexWrap: 'wrap' }}>
             {!keysDown.includes('esc') && <Button style={{ padding: '.2em .4em' }} onClick={() => addKeyDown('esc')}>ESC</Button>}
             {keysDown.length > 0 && (
-              <Button onClick={() => setKeysDown([])}><FaUndo style={{ fontSize: '.8em', verticalAlign: 'middle', marginRight: '.3em' }} />{t('Start over')}</Button>
+              <Button onClick={() => setKeysDown([])}><HiOutlineArrowUturnLeft style={{ fontSize: '.8em', verticalAlign: 'middle', marginRight: '.3em' }} />{t('Start over')}</Button>
             )}
           </div>
 
           <Dialog.ButtonRow>
             <DialogButton disabled={fixedKeys.length === 0 || isComboInvalid} onClick={() => action != null && onNewKeyBindingConfirmed(action, keysDown)} primary>
-              <FaSave style={{ marginRight: '.3em', verticalAlign: 'middle' }} />{t('Save')}
+              <HiOutlineArrowDownTray style={{ marginRight: '.3em', verticalAlign: 'middle' }} />{t('Save')}
             </DialogButton>
           </Dialog.ButtonRow>
 
@@ -147,7 +147,7 @@ function WheelModifier({ text, wheelText, modifier }: { text: string, wheelText:
       <span>{text}</span>
       <div style={{ flexGrow: 1 }} />
       <kbd style={{ marginRight: '.7em' }}>{getModifier(modifier)}</kbd>
-      <FaMouse style={{ marginRight: '.3em' }} />
+      <HiOutlineCursorArrowRays style={{ marginRight: '.3em' }} />
       <span>{wheelText}</span>
     </div>
   );
@@ -320,12 +320,12 @@ const KeyboardShortcuts = memo(({
       jumpCutStart: {
         name: t('Jump to current segment\'s start time'),
         category: seekingCategory,
-        before: <SegmentCutpointButton currentCutSeg={currentCutSeg} side="start" Icon={FaStepBackward} style={{ verticalAlign: 'middle', marginRight: 5 }} />,
+        before: <SegmentCutpointButton currentCutSeg={currentCutSeg} side="start" Icon={HiOutlineBackward} style={{ verticalAlign: 'middle', marginRight: 5 }} />,
       },
       jumpCutEnd: {
         name: t('Jump to current segment\'s end time'),
         category: seekingCategory,
-        before: <SegmentCutpointButton currentCutSeg={currentCutSeg} side="end" Icon={FaStepForward} style={{ verticalAlign: 'middle', marginRight: 5 }} />,
+        before: <SegmentCutpointButton currentCutSeg={currentCutSeg} side="end" Icon={HiOutlineForward} style={{ verticalAlign: 'middle', marginRight: 5 }} />,
       },
       jumpTimelineStart: {
         name: t('Jump to start of video'),
@@ -760,7 +760,7 @@ const KeyboardShortcuts = memo(({
         <div key="1" style={{ ...rowStyle, alignItems: 'center' }}>
           <span>{t('Pan timeline')}</span>
           <div style={{ flexGrow: 1 }} />
-          <FaMouse style={{ marginRight: '.3em' }} />
+          <HiOutlineCursorArrowRays style={{ marginRight: '.3em' }} />
           <span>{t('Mouse scroll/wheel up/down')}</span>
         </div>,
 
@@ -775,7 +775,7 @@ const KeyboardShortcuts = memo(({
           <span>{t('Manipulate segments on timeline')}</span>
           <div style={{ flexGrow: 1 }} />
           <kbd style={{ marginRight: '.7em' }}>{getModifier(segmentMouseModifierKey)}</kbd>
-          <FaMouse style={{ marginRight: '.3em' }} />
+          <HiOutlineCursorArrowRays style={{ marginRight: '.3em' }} />
           <span>{t('Mouse click and drag')}</span>
         </div>,
       ],
@@ -892,7 +892,7 @@ const KeyboardShortcuts = memo(({
                   <div>
                     {beforeContent}
                     <span title={action} style={{ marginRight: '.5em', opacity: 0.9 }}>{actionName}</span>
-                    <div style={{ fontSize: '.8em', opacity: 0.3 }} title={t('API action name: {{action}}', { action })}>{action} <Button onClick={() => onTriggerActionClick(action)}><FaHammer /></Button></div>
+                    <div style={{ fontSize: '.8em', opacity: 0.3 }} title={t('API action name: {{action}}', { action })}>{action} <Button onClick={() => onTriggerActionClick(action)}><HiOutlineWrench /></Button></div>
                   </div>
 
                   <div style={{ flexGrow: 1 }} />
@@ -902,14 +902,14 @@ const KeyboardShortcuts = memo(({
                       <div key={keys} style={{ display: 'flex', alignItems: 'center' }}>
                         {renderKeys(splitKeyboardKeys(keys))}
 
-                        <Button title={t('Remove key binding')} onClick={() => onDeleteBindingClick({ action, keys })} style={{ marginLeft: '.9em' }}><FaTrash style={{ fontSize: '.8em', verticalAlign: 'middle' }} /></Button>
+                        <Button title={t('Remove key binding')} onClick={() => onDeleteBindingClick({ action, keys })} style={{ marginLeft: '.9em' }}><HiOutlineTrash style={{ fontSize: '.8em', verticalAlign: 'middle' }} /></Button>
                       </div>
                     ))}
 
                     {bindingsForThisAction.length === 0 && <span style={{ opacity: 0.8, fontSize: '.8em' }}>{t('No binding')}</span>}
                   </div>
 
-                  <Button title={t('Bind new key to action')} onClick={() => onAddBindingClick(action)} style={{ marginLeft: '.5em' }}><FaPlus style={{ fontSize: '.8em', verticalAlign: 'middle' }} /></Button>
+                  <Button title={t('Bind new key to action')} onClick={() => onAddBindingClick(action)} style={{ marginLeft: '.5em' }}><HiOutlinePlus style={{ fontSize: '.8em', verticalAlign: 'middle' }} /></Button>
                 </div>
               );
             })}
@@ -919,7 +919,7 @@ const KeyboardShortcuts = memo(({
         ))}
       </div>
 
-      {!isSearching && <Button onClick={onResetClick} style={{ marginBottom: '1em' }}><FaUndo style={{ marginRight: '.3em', verticalAlign: 'middle', padding: '.5em' }} />{t('Reset')}</Button>}
+      {!isSearching && <Button onClick={onResetClick} style={{ marginBottom: '1em' }}><HiOutlineArrowUturnLeft style={{ marginRight: '.3em', verticalAlign: 'middle', padding: '.5em' }} />{t('Reset')}</Button>}
 
       <CreateBinding actionsMap={actionsMap} action={creatingBinding} setCreatingBinding={setCreatingBinding} onNewKeyBindingConfirmed={onNewKeyBindingConfirmed} />
     </>

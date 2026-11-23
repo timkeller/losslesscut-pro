@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react';
 import { useImperativeHandle, useRef } from 'react';
 import { DropdownMenu, IconButton, TextField } from '@radix-ui/themes';
-import { FaChevronDown } from 'react-icons/fa';
+import { HiOutlineChevronDown } from 'react-icons/hi2';
 import { useTranslation } from 'react-i18next';
 
 
@@ -25,7 +25,7 @@ export default function SuggestionTextField({ ref, suggestions, onValueChange, d
         <TextField.Slot side="right">
           <DropdownMenu.Root>
             <DropdownMenu.Trigger disabled={disabled}>
-              <IconButton type="button" size="1" variant="ghost" color="gray" aria-label={t('Suggestions')} title={t('Suggestions')}><FaChevronDown /></IconButton>
+              <IconButton type="button" size="1" variant="ghost" color="gray" aria-label={t('Suggestions')} title={t('Suggestions')}><HiOutlineChevronDown /></IconButton>
             </DropdownMenu.Trigger>
             {/* Focus the input (not the trigger) after selecting, so that Enter submits */}
             <DropdownMenu.Content size="1" style={{ maxHeight: '20em' }} onCloseAutoFocus={(e) => { e.preventDefault(); inputRef.current?.focus(); }}>
