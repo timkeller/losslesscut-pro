@@ -56,6 +56,12 @@ export default ({ app, mainWindow, newVersion, isStoreBuild, openExternal }: {
           },
         },
         {
+          label: esc(t('Close file and clean up')),
+          async click() {
+            mainWindow.webContents.send('cleanupFilesDialog');
+          },
+        },
+        {
           label: esc(t('Close batch')),
           async click() {
             mainWindow.webContents.send('closeBatch');

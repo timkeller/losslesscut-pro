@@ -1,0 +1,89 @@
+/* Toolbar controls: one height, one border, one focus ring */
+
+.button {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-shrink: 0;
+  height: 24px;
+  min-width: 24px;
+  padding: 0 4px;
+  border: 1px solid transparent;
+  border-radius: var(--nn-radius);
+  color: var(--nn-ink2);
+  font-family: var(--nn-font-sans);
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: var(--nn-bar2);
+  color: var(--nn-ink);
+}
+
+.button:focus-visible {
+  outline: 1px solid var(--nn-azure);
+  outline-offset: -1px;
+}
+
+.button:disabled {
+  color: var(--nn-ink3);
+  opacity: .4;
+  cursor: default;
+  background-color: transparent;
+}
+
+.boxed {
+  background-color: var(--nn-bar2);
+  border-color: var(--nn-line2);
+  color: var(--nn-ink);
+}
+
+.text {
+  padding: 0 8px;
+}
+
+.mono {
+  font-family: var(--nn-font-mono);
+}
+
+/* On state: a toggle that is on */
+.active,
+.active:hover {
+  color: var(--nn-azure);
+  background-color: var(--nn-bar2);
+}
+
+.primary,
+.primary:hover {
+  background-color: var(--nn-azure);
+  border-color: var(--nn-azure);
+  color: var(--nn-on-accent);
+  font-weight: 600;
+  padding: 0 10px;
+}
+
+/* Segmented group: adjacent buttons share one border */
+.group {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border: 1px solid var(--nn-line2);
+  border-radius: var(--nn-radius);
+  background-color: var(--nn-bar);
+}
+
+.group > .button {
+  height: 22px;
+  border: 0;
+  border-radius: 0;
+}
+
+.group > * + * {
+  border-left: 1px solid var(--nn-line2) !important;
+}

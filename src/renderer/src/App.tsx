@@ -2731,7 +2731,6 @@ function App() {
                       rotation={rotation}
                       areWeCutting={areWeCutting}
                       increaseRotation={increaseRotation}
-                      cleanupFilesDialog={cleanupFilesDialog}
                       captureSnapshot={captureSnapshot}
                       onExportPress={onExportPress}
                       segmentsToExport={segmentsToExport}

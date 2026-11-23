@@ -3,9 +3,16 @@
   cursor: pointer;
   color: var(--nn-on-accent);
   border-radius: var(--nn-radius);
-  padding-bottom: .1em;
-  padding-left: .4em;
-  padding-right: .4em;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  height: 24px;
+  padding: 0 10px;
+  font-family: var(--nn-font-sans);
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
 }
 

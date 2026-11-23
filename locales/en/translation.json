@@ -873,7 +873,6 @@
   "Value must be shorter than total duration ({{totalDuration}})": "Value must be shorter than total duration ({{totalDuration}})",
   "Variables": "Variables",
   "video": "video",
-  "Video FPS": "Video FPS",
   "Video preview scaling": "Video preview scaling",
   "Video track": "Video track",
   "Video tracks": "Video tracks",

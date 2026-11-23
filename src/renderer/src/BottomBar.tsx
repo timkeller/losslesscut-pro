@@ -1,21 +1,16 @@
 import type { CSSProperties, ClipboardEvent, Dispatch, SubmitEvent, KeyboardEvent, SetStateAction } from 'react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'motion/react';
-import { HiOutlineArrowUturnRight, HiOutlineArrowsRightLeft, HiOutlineBackward, HiOutlineCamera, HiOutlineChartBar, HiOutlineChevronLeft, HiOutlineChevronRight, HiOutlineExclamationTriangle, HiOutlineFilm, HiOutlineForward, HiOutlineKey, HiOutlinePause, HiOutlinePlay, HiOutlineRectangleStack, HiOutlineTrash } from 'react-icons/hi2';
+import { HiOutlineArrowLeft, HiOutlineArrowLeftEndOnRectangle, HiOutlineArrowRight, HiOutlineArrowRightEndOnRectangle, HiOutlineArrowUturnRight, HiOutlineArrowsRightLeft, HiOutlineBackward, HiOutlineCamera, HiOutlineChartBar, HiOutlineChevronDoubleLeft, HiOutlineChevronDoubleRight, HiOutlineChevronLeft, HiOutlineChevronRight, HiOutlineClipboardDocumentCheck, HiOutlineExclamationTriangle, HiOutlineFilm, HiOutlineForward, HiOutlineKey, HiOutlinePause, HiOutlinePlay, HiOutlineRectangleStack, HiOutlineViewfinderCircle } from 'react-icons/hi2';
 import { useTranslation } from 'react-i18next';
 // import useTraceUpdate from 'use-trace-update';
 import invariant from 'tiny-invariant';
 
-import { primaryTextColor, darkModeTransition, dangerColor } from './colors';
-import SegmentCutpointButton from './components/SegmentCutpointButton';
-import SetCutpointButton from './components/SetCutpointButton';
+import { darkModeTransition, dangerColor } from './colors';
 import ExportButton from './components/ExportButton';
-import ToggleExportConfirm from './components/ToggleExportConfirm';
-import CaptureFormatButton from './components/CaptureFormatButton';
 import Select from './components/Select';
-
-import SimpleModeButton from './components/SimpleModeButton';
-import { withBlur, mirrorTransform } from './util';
+import ToolButton, { ToolGroup } from './components/ToolButton';
+import { KeyframeNextIcon, KeyframePrevIcon } from './components/KeyframeIcons';
+import { withBlur } from './util';
 import getSwal, { errorToast } from './swal';
 import { UserFacingError } from '../errors';
 import { isExactTimecodeMatch } from './util/duration';
@@ -30,48 +25,16 @@ import mainApi from './mainApi';
 
 const zoomOptions = Array.from({ length: 13 }, (_unused, z) => 2 ** z);
 
-const leftRightWidth = 100;
-
-const timeWrapperStyle: CSSProperties = {
-  display: 'flex',
-  justifyContent: 'center',
-  alignItems: 'center',
-  position: 'absolute',
-  inset: 0,
-  marginLeft: '1.5em',
-  pointerEvents: 'none',
-};
-
-// eslint-disable-next-line react/display-name
-const InvertCutModeButton = memo(({ invertCutSegments, setInvertCutSegments }: { invertCutSegments: boolean, setInvertCutSegments: Dispatch<SetStateAction<boolean>> }) => {
-  const { t } = useTranslation();
-
-  const onYinYangClick = useCallback(() => {
-    setInvertCutSegments((v) => {
-      const newVal = !v;
-      getSwal().toast.fire({
-        title: t(newVal ? 'When you export, selected segments on the timeline will be REMOVED - the surrounding areas will be KEPT' : 'When you export, selected segments on the timeline will be KEPT - the surrounding areas will be REMOVED.'),
-      });
-      return newVal;
-    });
-  }, [setInvertCutSegments, t]);
-
-  return (
-    <div>
-      <motion.div
-        animate={{ rotateX: invertCutSegments ? 0 : 180 }}
-        transition={{ duration: 0.3 }}
-      >
-        <HiOutlineArrowsRightLeft
-          role="button"
-          title={t(invertCutSegments ? 'Discard selected segments' : 'Keep selected segments')}
-          style={{ display: 'block', fontSize: '1.5em', color: invertCutSegments ? dangerColor : undefined }}
-          onClick={onYinYangClick}
-        />
-      </motion.div>
-    </div>
-  );
-});
+const barStyle: CSSProperties = { display: 'flex', flexDirection: 'column', gap: 4, padding: '4px 6px' };
+const rowStyle: CSSProperties = { display: 'flex', alignItems: 'center', gap: 4, minHeight: 26 };
+const sideStyle: CSSProperties = { display: 'flex', alignItems: 'center', flex: '1 1 0', minWidth: 0 };
+const centerStyle: CSSProperties = { display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 };
+const groupGapStyle: CSSProperties = { width: 8, flexShrink: 0 };
+const playheadStyle: CSSProperties = { fontFamily: 'var(--nn-font-mono)', fontSize: 16, lineHeight: '24px', color: 'var(--nn-ink)', whiteSpace: 'nowrap' };
+const playheadMetaStyle: CSSProperties = { fontSize: 12, color: 'var(--nn-ink3)', marginLeft: 8 };
+const durationStyle: CSSProperties = { fontFamily: 'var(--nn-font-mono)', fontSize: 12, color: 'var(--nn-ink3)', minWidth: 64, textAlign: 'center' };
+const segCounterStyle: CSSProperties = { fontFamily: 'var(--nn-font-mono)', fontSize: 12, color: 'var(--nn-ink2)', padding: '0 8px', lineHeight: '22px', whiteSpace: 'nowrap' };
+const readoutStyle: CSSProperties = { fontFamily: 'var(--nn-font-mono)', fontSize: 12, padding: '0 4px', whiteSpace: 'nowrap' };
 
 
 // eslint-disable-next-line react/display-name
@@ -226,22 +189,18 @@ const CutTimeInput = memo(({ disabled, cutTime, setCutTime, startTimeOffset, see
   const style = useMemo<CSSProperties>(() => ({
     border,
     borderRadius: 'var(--nn-radius)',
-    backgroundColor: 'var(--gray-5)',
+    backgroundColor: 'var(--nn-app)',
     transition: darkModeTransition,
-    fontSize: 13,
+    fontSize: 12,
     textAlign: 'center',
-    padding: '1px 3px',
-    marginTop: 0,
-    marginBottom: 0,
-    marginLeft: isStart ? 0 : 5,
-    marginRight: isStart ? 5 : 0,
+    height: 24,
+    padding: '0 4px',
+    margin: 0,
     boxSizing: 'border-box',
     fontFamily: 'var(--nn-font-mono)',
-    letterSpacing: '-.05em',
-    width: 94,
-    outline: 'none',
-    color: error ? dangerColor : (isCutTimeManualSet ? 'var(--gray-12)' : 'var(--gray-11)'),
-  }), [border, error, isCutTimeManualSet, isStart]);
+    width: 104,
+    color: error ? dangerColor : (isCutTimeManualSet ? 'var(--nn-ink)' : 'var(--nn-ink2)'),
+  }), [border, error, isCutTimeManualSet]);
 
   function renderValue() {
     if (isCutTimeManualSet) return cutTimeManual;
@@ -269,7 +228,7 @@ const CutTimeInput = memo(({ disabled, cutTime, setCutTime, startTimeOffset, see
 
 function BottomBar({
   zoom, setZoom, timelineToggleComfortZoom,
-  isRotationSet, rotation, areWeCutting, increaseRotation, cleanupFilesDialog,
+  isRotationSet, rotation, areWeCutting, increaseRotation,
   captureSnapshot, onExportPress, segmentsToExport, hasVideo,
   seekAbs, currentSegIndexSafe, cutSegments, currentCutSeg, setCutStart, setCutEnd,
   setCurrentSegIndex,
@@ -288,7 +247,6 @@ function BottomBar({
   rotation: number,
   areWeCutting: boolean,
   increaseRotation: () => void,
-  cleanupFilesDialog: () => void,
   captureSnapshot: () => void,
   onExportPress: () => void,
   segmentsToExport: SegmentToExport[],
@@ -336,30 +294,7 @@ function BottomBar({
 
   const isZoomed = zoom > 1;
 
-  const playStyle = useMemo<CSSProperties>(() => ({
-    paddingLeft: playing ? 0 : '.1em',
-    color: 'var(--nn-ink)',
-    background: 'var(--nn-bar2)',
-    border: '1px solid var(--nn-line2)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '2.3em',
-    height: '2.3em',
-    borderRadius: 'var(--nn-radius)',
-    boxSizing: 'border-box',
-  }), [playing]);
-
-  const loopSelectedSegmentsButtonStyle = useMemo<CSSProperties>(() => ({
-    ...playStyle,
-    fontSize: '.7em',
-  }), [playStyle]);
-
-  const keyframeStyle = useMemo(() => ({
-    color: currentFrame?.keyframe ? primaryTextColor : undefined,
-  }), [currentFrame]);
-
-  const { invertCutSegments, setInvertCutSegments, simpleMode, toggleSimpleMode, exportConfirmEnabled } = useUserSettings();
+  const { invertCutSegments, setInvertCutSegments, simpleMode, toggleSimpleMode, exportConfirmEnabled, toggleExportConfirmEnabled, captureFormat, toggleCaptureFormat } = useUserSettings();
   const actionTitle = useActionTitle();
 
   const rotationStr = `${rotation}°`;
@@ -373,255 +308,164 @@ function BottomBar({
     if (newRate != null) setOutputPlaybackRate(newRate);
   }, [detectedFps, outputPlaybackRate, setOutputPlaybackRate]);
 
-  const playbackRateRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    playbackRateRef.current?.animate([{ transform: 'scale(2)', color: 'var(--gray-12)', backgroundColor: playbackRate === 1 ? 'var(--nn-azure)' : 'var(--nn-risk)' }, {}], { duration: 200 });
-  }, [playbackRate]);
-
-  function renderJumpCutpointButton(direction: number) {
-    const newIndex = currentSegIndexSafe + direction;
-    const seg = cutSegments[newIndex];
-
-    const backgroundColor = seg && 'var(--nn-bar2)';
-    const opacity = seg ? undefined : 0.5;
-    const text = seg ? `${newIndex + 1}` : '-';
-    const segButtonStyle: CSSProperties = {
-      backgroundColor, opacity, padding: '6px 0', borderRadius: 'var(--nn-radius)', color: seg ? 'var(--nn-ink)' : undefined, fontSize: text.length === 1 ? 14 : (text.length === 2 ? 12 : 10), width: 20, boxSizing: 'border-box', letterSpacing: -1, lineHeight: '10px', fontWeight: 'bold', margin: '0 6px', whiteSpace: 'nowrap', textAlign: 'center',
-    };
-
-    return (
-      <div
-        style={segButtonStyle}
-        role="button"
-        title={`${t(direction > 0 ? 'Select next segment' : 'Select previous segment')} (${newIndex + 1})`}
-        onClick={() => seg && setCurrentSegIndex(newIndex)}
-      >
-        {text}
-      </div>
-    );
-  }
+  const onInvertClick = useCallback(() => {
+    setInvertCutSegments((v) => {
+      const newVal = !v;
+      getSwal().toast.fire({
+        title: t(newVal ? 'When you export, selected segments on the timeline will be REMOVED - the surrounding areas will be KEPT' : 'When you export, selected segments on the timeline will be KEPT - the surrounding areas will be REMOVED.'),
+      });
+      return newVal;
+    });
+  }, [setInvertCutSegments, t]);
 
   const PlayPause = playing ? HiOutlinePause : HiOutlinePlay;
   const PlayPauseMode = playing && (playbackMode === 'play-selected-segments' || playbackMode === 'loop-selected-segments') ? HiOutlinePause : HiOutlinePlay;
 
-  const currentCutSegOrDefault = useMemo(() => currentCutSeg ?? { segColorIndex: 0 }, [currentCutSeg]);
-
   const displayTimeFrameCount = useMemo(() => getFrameCount(displayTime), [displayTime, getFrameCount]);
 
+  const prevSegIndex = currentSegIndexSafe - 1;
+  const nextSegIndex = currentSegIndexSafe + 1;
+  const hasPrevSeg = cutSegments[prevSegIndex] != null;
+  const hasNextSeg = cutSegments[nextSegIndex] != null;
+
+  const segDuration = currentCutSeg?.end != null ? currentCutSeg.end - currentCutSeg.start : undefined;
+
   return (
-    <>
-      <div className="no-user-select" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', opacity: isFileOpened ? 1 : 0.5 }}>
-        <div style={{ display: 'flex', alignItems: 'center', flexBasis: leftRightWidth }}>
+    <div className="no-user-select" style={barStyle}>
+      {/* Row 1: playhead, transport, In/Out, segment navigation */}
+      <div style={{ ...rowStyle, opacity: isFileOpened ? 1 : 0.5 }}>
+        <div style={sideStyle}>
+          <div style={playheadStyle} title={t('Current time')}>
+            {formatTimecode({ seconds: displayTime })}
+            <span style={playheadMetaStyle}>
+              f{displayTimeFrameCount ?? 0}
+              {isZoomed && ` · ${Math.round((displayTime / fileDurationNonZero) * 100)}%`}
+            </span>
+          </div>
+        </div>
+
+        <div style={centerStyle}>
+          <ToolGroup>
+            {!simpleMode && <ToolButton icon={HiOutlineBackward} title={actionTitle(t('Jump to start of video'), 'jumpTimelineStart')} onClick={jumpTimelineStart} />}
+            {!simpleMode && <ToolButton icon={KeyframePrevIcon} disabled={!keyframesEnabled} active={keyframesEnabled && currentFrame?.keyframe} title={actionTitle(t('Seek previous keyframe'), 'seekBackwardsKeyframe')} onClick={() => seekClosestKeyframe(-1)} />}
+            {!simpleMode && <ToolButton icon={HiOutlineChevronLeft} title={actionTitle(t('One frame back'), 'seekPreviousFrame')} onClick={() => shortStep(-1)} />}
+            <ToolButton icon={PlayPause} style={{ minWidth: 36, color: 'var(--nn-ink)' }} title={actionTitle(t('Play/pause'), 'togglePlayResetSpeed')} onClick={() => togglePlay()} />
+            {!simpleMode && <ToolButton icon={HiOutlineChevronRight} title={actionTitle(t('One frame forward'), 'seekNextFrame')} onClick={() => shortStep(1)} />}
+            {!simpleMode && <ToolButton icon={KeyframeNextIcon} disabled={!keyframesEnabled} active={keyframesEnabled && currentFrame?.keyframe} title={actionTitle(t('Seek next keyframe'), 'seekForwardsKeyframe')} onClick={() => seekClosestKeyframe(1)} />}
+            {!simpleMode && <ToolButton icon={HiOutlineForward} title={actionTitle(t('Jump to end of video'), 'jumpTimelineEnd')} onClick={jumpTimelineEnd} />}
+          </ToolGroup>
+
+          <div style={groupGapStyle} />
+
+          <ToolGroup>
+            {!simpleMode && <ToolButton icon={HiOutlineChevronDoubleLeft} title={actionTitle(t('Jump to current segment\'s start time'), 'jumpCutStart')} onClick={jumpCutStart} />}
+            <ToolButton icon={HiOutlineArrowLeftEndOnRectangle} title={actionTitle(t('Start current segment at current time'), 'setCutStart')} onClick={setCutStart} />
+          </ToolGroup>
+
           {!simpleMode && (
             <>
-              {hasAudio && (
-                <HiOutlineChartBar
-                  style={{ fontSize: '1.6em', padding: '0 .1em', color: waveformMode != null ? primaryTextColor : undefined }}
-                  role="button"
-                  title={actionTitle(t('Show waveform'), 'toggleWaveformMode')}
-                  onClick={() => toggleWaveformMode()}
-                />
-              )}
-              {hasVideo && (
-                <>
-                  <HiOutlineRectangleStack
-                    style={{ fontSize: '1.1em', padding: '0 .2em', color: showThumbnails ? primaryTextColor : undefined }}
-                    role="button"
-                    title={actionTitle(t('Show thumbnails'), 'toggleShowThumbnails')}
-                    onClick={toggleShowThumbnails}
-                  />
-
-                  <HiOutlineKey
-                    style={{ fontSize: '1em', padding: '0 .2em', color: keyframesEnabled ? primaryTextColor : undefined }}
-                    role="button"
-                    title={actionTitle(t('Show keyframes'), 'toggleShowKeyframes')}
-                    onClick={toggleShowKeyframes}
-                  />
-                </>
-              )}
+              <CutTimeInput disabled={!isFileOpened} currentCutSeg={currentCutSeg} startTimeOffset={startTimeOffset} seekAbs={seekAbs} cutTime={currentCutSeg?.start} setCutTime={setCutTime} isStart formatTimecode={formatTimecode} parseTimecode={parseTimecode} />
+              <span style={durationStyle} title={t('Duration')}>{segDuration != null ? formatTimecode({ seconds: segDuration, shorten: true }) : '–'}</span>
+              <CutTimeInput disabled={!isFileOpened} currentCutSeg={currentCutSeg} startTimeOffset={startTimeOffset} seekAbs={seekAbs} cutTime={currentCutSeg?.end} setCutTime={setCutTime} formatTimecode={formatTimecode} parseTimecode={parseTimecode} />
             </>
           )}
+
+          <ToolGroup>
+            <ToolButton icon={HiOutlineArrowRightEndOnRectangle} title={actionTitle(t('End current segment at current time'), 'setCutEnd')} onClick={setCutEnd} />
+            {!simpleMode && <ToolButton icon={HiOutlineChevronDoubleRight} title={actionTitle(t('Jump to current segment\'s end time'), 'jumpCutEnd')} onClick={jumpCutEnd} />}
+          </ToolGroup>
         </div>
 
-        <div style={{ flexGrow: 1 }} />
-
-        {!simpleMode && (
-          <>
-            <HiOutlineBackward
-              size={16}
-              style={{ flexShrink: 0 }}
-              title={actionTitle(t('Jump to start of video'), 'jumpTimelineStart')}
-              role="button"
-              onClick={jumpTimelineStart}
-            />
-
-            {renderJumpCutpointButton(-1)}
-
-            <SegmentCutpointButton currentCutSeg={currentCutSeg} side="start" Icon={HiOutlineBackward} onClick={jumpCutStart} title={actionTitle(t('Jump to current segment\'s start time'), 'jumpCutStart')} style={{ marginRight: 5 }} />
-          </>
-        )}
-
-        <SetCutpointButton currentCutSeg={currentCutSegOrDefault} side="start" onClick={setCutStart} title={actionTitle(t('Start current segment at current time'), 'setCutStart')} style={{ marginRight: 5 }} />
-
-        {!simpleMode && <CutTimeInput disabled={!isFileOpened} currentCutSeg={currentCutSeg} startTimeOffset={startTimeOffset} seekAbs={seekAbs} cutTime={currentCutSeg?.start} setCutTime={setCutTime} isStart formatTimecode={formatTimecode} parseTimecode={parseTimecode} />}
-
-        {keyframesEnabled && (
-          <HiOutlineKey
-            role="button"
-            title={actionTitle(t('Seek previous keyframe'), 'seekBackwardsKeyframe')}
-            style={{ flexShrink: 0, marginRight: 2, transform: mirrorTransform, ...keyframeStyle }}
-            onClick={() => seekClosestKeyframe(-1)}
-          />
-        )}
-
-        {!simpleMode && (
-          <HiOutlineChevronLeft
-            style={{ flexShrink: 0, marginLeft: -6, marginRight: -4 }}
-            role="button"
-            title={actionTitle(t('One frame back'), 'seekPreviousFrame')}
-            onClick={() => shortStep(-1)}
-          />
-        )}
-
-        <div title={actionTitle(t('Play/pause'), 'togglePlayResetSpeed')} role="button" onClick={() => togglePlay()} style={{ ...playStyle, margin: '.1em .1em 0 .2em' }}>
-          <PlayPause style={{ fontSize: '.9em' }} />
-        </div>
-
-        {!simpleMode && (
-          <HiOutlineChevronRight
-            style={{ flexShrink: 0, marginRight: -6, marginLeft: -4 }}
-            role="button"
-            title={actionTitle(t('One frame forward'), 'seekNextFrame')}
-            onClick={() => shortStep(1)}
-          />
-        )}
-
-        {keyframesEnabled && (
-          <HiOutlineKey
-            style={{ flexShrink: 0, marginLeft: 2, ...keyframeStyle }}
-            role="button"
-            title={actionTitle(t('Seek next keyframe'), 'seekForwardsKeyframe')}
-            onClick={() => seekClosestKeyframe(1)}
-          />
-        )}
-
-        {!simpleMode && <CutTimeInput disabled={!isFileOpened} currentCutSeg={currentCutSeg} startTimeOffset={startTimeOffset} seekAbs={seekAbs} cutTime={currentCutSeg?.end} setCutTime={setCutTime} formatTimecode={formatTimecode} parseTimecode={parseTimecode} />}
-
-        <SetCutpointButton currentCutSeg={currentCutSeg} side="end" onClick={setCutEnd} title={actionTitle(t('End current segment at current time'), 'setCutEnd')} style={{ marginLeft: 5 }} />
-
-        {!simpleMode && (
-          <>
-            <SegmentCutpointButton currentCutSeg={currentCutSeg} side="end" Icon={HiOutlineForward} onClick={jumpCutEnd} title={actionTitle(t('Jump to current segment\'s end time'), 'jumpCutEnd')} style={{ marginLeft: 5 }} />
-
-            {renderJumpCutpointButton(1)}
-
-            <HiOutlineForward
-              size={16}
-              style={{ flexShrink: 0 }}
-              title={actionTitle(t('Jump to end of video'), 'jumpTimelineEnd')}
-              role="button"
-              onClick={jumpTimelineEnd}
-            />
-          </>
-        )}
-
-        <div style={{ flexGrow: 1 }} />
-
-        <div style={{ flexBasis: leftRightWidth }} />
-      </div>
-
-      <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '.1em .3em', gap: '.5em', height: '2em' }}>
-        <InvertCutModeButton invertCutSegments={invertCutSegments} setInvertCutSegments={setInvertCutSegments} />
-
-        <div style={{ display: 'flex', alignItems: 'center' }}>
-          <SimpleModeButton />
-
-          {simpleMode && (
-            <div role="button" onClick={toggleSimpleMode} style={{ fontSize: '.8em', marginLeft: '.2em' }}>{t('Toggle advanced view')}</div>
+        <div style={{ ...sideStyle, justifyContent: 'flex-end' }}>
+          {!simpleMode && cutSegments.length > 0 && (
+            <ToolGroup>
+              <ToolButton icon={HiOutlineArrowLeft} disabled={!hasPrevSeg} title={`${t('Select previous segment')} (${prevSegIndex + 1})`} onClick={() => setCurrentSegIndex(prevSegIndex)} />
+              <span style={segCounterStyle}>{currentSegIndexSafe + 1} / {cutSegments.length}</span>
+              <ToolButton icon={HiOutlineArrowRight} disabled={!hasNextSeg} title={`${t('Select next segment')} (${nextSegIndex + 1})`} onClick={() => setCurrentSegIndex(nextSegIndex)} />
+            </ToolGroup>
           )}
         </div>
+      </div>
+
+      {/* Row 2: modes and view on the left, readouts in the middle, output actions on the right */}
+      <div style={rowStyle}>
+        <ToolButton
+          icon={HiOutlineArrowsRightLeft}
+          style={invertCutSegments ? { color: 'var(--nn-danger)' } : undefined}
+          title={t(invertCutSegments ? 'Discard selected segments' : 'Keep selected segments')}
+          onClick={onInvertClick}
+        >
+          {t(invertCutSegments ? 'Remove' : 'Keep')}
+        </ToolButton>
+
+        <ToolButton icon={HiOutlineViewfinderCircle} active={simpleMode} title={t('Toggle advanced view')} onClick={toggleSimpleMode}>
+          {simpleMode ? t('Toggle advanced view') : undefined}
+        </ToolButton>
 
         {isFileOpened && !simpleMode && (
           <>
-            <div role="button" title={t('Zoom')} onClick={timelineToggleComfortZoom}>{Math.floor(zoom)}x</div>
+            <div style={groupGapStyle} />
 
-            <Select style={{ width: '4.5em' }} value={zoomOptions.includes(zoom) ? zoom.toString() : ''} title={t('Zoom')} onChange={withBlur((e) => setZoom(() => parseInt(e.target.value, 10)))}>
+            <ToolGroup>
+              {hasAudio && <ToolButton icon={HiOutlineChartBar} active={waveformMode != null} title={actionTitle(t('Show waveform'), 'toggleWaveformMode')} onClick={() => toggleWaveformMode()} />}
+              {hasVideo && <ToolButton icon={HiOutlineRectangleStack} active={showThumbnails} title={actionTitle(t('Show thumbnails'), 'toggleShowThumbnails')} onClick={toggleShowThumbnails} />}
+              {hasVideo && <ToolButton icon={HiOutlineKey} active={keyframesEnabled} title={actionTitle(t('Show keyframes'), 'toggleShowKeyframes')} onClick={toggleShowKeyframes} />}
+            </ToolGroup>
+
+            <div style={groupGapStyle} />
+
+            <ToolButton mono title={t('Zoom')} onClick={timelineToggleComfortZoom}>{Math.floor(zoom)}×</ToolButton>
+            <Select style={{ width: '5.5em', height: 24 }} value={zoomOptions.includes(zoom) ? zoom.toString() : ''} title={t('Zoom')} onChange={withBlur((e) => setZoom(() => parseInt(e.target.value, 10)))}>
               <option key="" value="" disabled>{t('Zoom')}</option>
               {zoomOptions.map((val) => (
                 <option key={val} value={String(val)}>{t('Zoom')} {val}x</option>
               ))}
             </Select>
 
-            <div ref={playbackRateRef} title={t('Playback rate')} style={{ color: 'var(--gray-11)', fontSize: '.7em', borderRadius: 'var(--nn-radius)' }}>{playbackRate.toFixed(1)}</div>
+            <div style={groupGapStyle} />
 
-            <div style={{ whiteSpace: 'nowrap' }}>
-              <HiOutlineFilm title={t('Change FPS')} style={{ fontSize: '1.3em', verticalAlign: 'middle' }} role="button" onClick={handleChangePlaybackRateClick} />
+            <span title={t('Playback rate')} style={{ ...readoutStyle, color: playbackRate === 1 ? 'var(--nn-ink3)' : 'var(--nn-risk)' }}>{playbackRate.toFixed(1)}×</span>
 
-              {detectedFps != null && (
-                <span title={t('Video FPS')} role="button" onClick={handleChangePlaybackRateClick} style={{ color: 'var(--gray-11)', fontSize: '.7em', marginLeft: '.3em' }}>{(detectedFps * outputPlaybackRate).toFixed(3)}</span>
-              )}
-            </div>
+            {detectedFps != null && (
+              <ToolButton mono icon={HiOutlineFilm} title={t('Change FPS')} onClick={handleChangePlaybackRateClick}>{(detectedFps * outputPlaybackRate).toFixed(3)} fps</ToolButton>
+            )}
+
+            {hasVideo && (
+              <ToolButton
+                icon={HiOutlineArrowUturnRight}
+                active={isRotationSet}
+                title={actionTitle(`${t('Set output rotation. Current: ')} ${isRotationSet ? rotationStr : t('Don\'t modify')}`, 'increaseRotation')}
+                onClick={increaseRotation}
+              >
+                {isRotationSet ? rotationStr : undefined}
+              </ToolButton>
+            )}
           </>
-        )}
-
-        {isFileOpened && !simpleMode && hasVideo && (
-          <div onClick={increaseRotation} role="button" style={{ whiteSpace: 'nowrap' }}>
-            <HiOutlineArrowUturnRight
-              style={{ fontSize: '1.3em', verticalAlign: 'middle', color: isRotationSet ? primaryTextColor : undefined }}
-              title={actionTitle(`${t('Set output rotation. Current: ')} ${isRotationSet ? rotationStr : t('Don\'t modify')}`, 'increaseRotation')}
-            />
-            <span style={{ textAlign: 'right', display: 'inline-block', fontSize: '.8em', marginLeft: '.1em' }}>{isRotationSet && rotationStr}</span>
-          </div>
         )}
 
         <div style={{ flexGrow: 1 }} />
 
-        <div style={timeWrapperStyle}>
-          <div style={{ fontFamily: 'var(--nn-font-mono)', letterSpacing: '-0.08em', pointerEvents: 'auto' }}>
-            {formatTimecode({ seconds: displayTime })}
-            <span style={{ display: 'inline-block', minWidth: '3.5em', marginLeft: '.5em' }}>
-              {displayTimeFrameCount ?? 0}<span style={{ opacity: 0.5, userSelect: 'none' }}>f</span>
-              {isZoomed && <span style={{ marginLeft: '.5em' }}>{Math.round((displayTime / fileDurationNonZero) * 100)}<span style={{ opacity: 0.5, userSelect: 'none' }}>%</span></span>}
-            </span>
-          </div>
-        </div>
-
-        {!simpleMode && isFileOpened && (
-          <HiOutlineTrash
-            title={actionTitle(t('Close file and clean up'), 'cleanupFilesDialog')}
-            style={{ fontSize: '1em', color: dangerColor }}
-            onClick={cleanupFilesDialog}
-            role="button"
-          />
-        )}
-
         {hasVideo && (
-          <div style={{ whiteSpace: 'nowrap' }}>
-            <HiOutlineCamera
-              role="button"
-              style={{ fontSize: '1.9em', verticalAlign: 'middle' }}
-              title={actionTitle(t('Capture frame'), 'captureSnapshot')}
-              onClick={captureSnapshot}
-            />
-
-            {!simpleMode && <CaptureFormatButton style={{ width: '3.7em', textAlign: 'center', marginLeft: '.1em' }} />}
-          </div>
+          <ToolGroup>
+            <ToolButton icon={HiOutlineCamera} title={actionTitle(t('Capture frame'), 'captureSnapshot')} onClick={captureSnapshot} />
+            {!simpleMode && <ToolButton mono title={actionTitle(t('Capture frame format'), 'toggleCaptureFormat')} onClick={withBlur(toggleCaptureFormat)}>{captureFormat.toUpperCase()}</ToolButton>}
+          </ToolGroup>
         )}
 
         {isFileOpened && (
-          <div role="button" onClick={toggleLoopSelectedSegments} title={actionTitle(t('Play selected segments in order'), 'toggleLoopSelectedSegments')} style={loopSelectedSegmentsButtonStyle}>
-            <PlayPauseMode />
-          </div>
+          <ToolButton boxed icon={PlayPauseMode} title={actionTitle(t('Play selected segments in order'), 'toggleLoopSelectedSegments')} onClick={toggleLoopSelectedSegments} />
         )}
 
-        {!exportConfirmEnabled && (<HiOutlineExclamationTriangle style={{ color: dangerColor, marginLeft: '.4em' }} title={t('Export options screen is disabled, and you will not see any important notices or warnings.')} />)}
-        {(!simpleMode || !exportConfirmEnabled) && <ToggleExportConfirm style={{ marginLeft: exportConfirmEnabled ? '.4em' : undefined }} />}
+        {!exportConfirmEnabled && <HiOutlineExclamationTriangle style={{ color: 'var(--nn-danger)', flexShrink: 0 }} title={t('Export options screen is disabled, and you will not see any important notices or warnings.')} />}
+        {(!simpleMode || !exportConfirmEnabled) && (
+          <ToolButton icon={HiOutlineClipboardDocumentCheck} active={exportConfirmEnabled} title={t('Show export options screen before exporting?')} onClick={toggleExportConfirmEnabled} />
+        )}
 
         {isFileOpened && (
           <ExportButton segmentsToExport={segmentsToExport} areWeCutting={areWeCutting} onClick={withBlur(onExportPress)} />
         )}
       </div>
-    </>
+    </div>
   );
 }
 
