@@ -100,7 +100,7 @@ const Segment = memo(({
   onDuplicateSegmentClick: UseSegments['duplicateSegment'],
   getSegEstimatedSize: UseSegments['getSegEstimatedSize'],
 }) => {
-  const { invertCutSegments, darkMode } = useUserSettings();
+  const { invertCutSegments } = useUserSettings();
   const { t } = useTranslation();
   const { getSegColor } = useSegColors();
 
@@ -170,11 +170,9 @@ const Segment = memo(({
 
     const segColor = getSegColor(seg);
 
-    const color = segColor.desaturate(0.25).lightness(darkMode ? 35 : 55);
-    const borderColor = darkMode ? color.lighten(0.5) : color.darken(0.3);
 
     return (
-      <b style={{ color: 'white', padding: '0 .3em', marginRight: '.3em', marginLeft: '-.23em', background: color.string(), border: `.05em solid ${isActive ? borderColor.string() : 'transparent'}`, borderRadius: '.35em', fontSize: '.7em' }}>
+      <b style={{ color: 'white', padding: '0 .3em', marginRight: '.3em', marginLeft: '-.23em', background: segColor.string(), border: `1px solid ${isActive ? 'var(--nn-azure)' : 'transparent'}`, borderRadius: 'var(--nn-radius)', fontSize: '.7em' }}>
         {index + 1}
       </b>
     );
@@ -380,10 +378,10 @@ function SegmentList({
   const { getSegColor, nextSegColorIndex } = useSegColors();
   const [draggingId, setDraggingId] = useState<UniqueIdentifier | undefined>();
 
-  const { invertCutSegments, simpleMode, darkMode, springAnimation } = useUserSettings();
+  const { invertCutSegments, simpleMode, springAnimation } = useUserSettings();
   const actionTitle = useActionTitle();
 
-  const getButtonColor = useCallback((seg: SegmentColorIndex | undefined, next?: boolean) => getSegColor(seg ? { segColorIndex: next ? seg.segColorIndex + 1 : seg.segColorIndex } : undefined).desaturate(0.3).lightness(darkMode ? 45 : 55).string(), [darkMode, getSegColor]);
+  const getButtonColor = useCallback((seg: SegmentColorIndex | undefined, next?: boolean) => getSegColor(seg ? { segColorIndex: next ? seg.segColorIndex + 1 : seg.segColorIndex } : undefined).string(), [getSegColor]);
   const currentSegColor = useMemo(() => getButtonColor(currentCutSeg), [currentCutSeg, getButtonColor]);
   const segAtCursorColor = useMemo(() => getButtonColor(firstSegmentAtCursor), [getButtonColor, firstSegmentAtCursor]);
   const nextSegmentColor = useMemo(() => getButtonColor({ segColorIndex: nextSegColorIndex }, false), [getButtonColor, nextSegColorIndex]);

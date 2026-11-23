@@ -23,9 +23,9 @@ function Marker({
   getTimePercent: (a: number) => string,
   formatTimecode: FormatTimecode,
 }) {
-  const { darkMode, prefersReducedMotion, springAnimation } = useUserSettings();
+  const { prefersReducedMotion, springAnimation } = useUserSettings();
 
-  const pinColor = darkMode ? color.saturate(0.2).lightness(40).string() : color.desaturate(0.2).lightness(50).string();
+  const pinColor = color.string();
 
   const title = useMemo(() => {
     const parts = [formatTimecode({ seconds: seg.start, shorten: true })];
@@ -45,12 +45,9 @@ function Marker({
   }), [getTimePercent, seg.start]);
 
   const borderColor = useMemo(() => {
-    if (isActive) {
-      if (darkMode) return 'rgba(255,255,255,0.5)';
-      return 'rgba(0,0,0,0.5)';
-    }
-    return 'rgba(0,0,0,0)';
-  }, [darkMode, isActive]);
+    if (isActive) return 'var(--nn-azure)';
+    return 'transparent';
+  }, [isActive]);
 
   const segNumStyle = useMemo<React.CSSProperties>(() => ({
     borderRadius: '50%', backgroundColor: pinColor, width: 14, height: 14, marginLeft: -7, flexShrink: 0, textAlign: 'center', border: `1px solid ${borderColor}`,
@@ -92,36 +89,22 @@ function Segment({
   formatTimecode: FormatTimecode,
   invertCutSegments: boolean,
 }) {
-  const { darkMode, prefersReducedMotion, springAnimation } = useUserSettings();
+  const { prefersReducedMotion, springAnimation } = useUserSettings();
   const { name } = seg;
 
   const border = useMemo(() => {
-    const horizontalBorderWidth = '1px';
-    const verticalBorderWidth = '1.5px';
-
-    if (isActive) {
-      const horizontalColor = darkMode ? color.desaturate(0.1).lightness(60) : color.desaturate(0.2).lightness(40);
-      const verticalColor = darkMode ? color.desaturate(0.1).lightness(90) : color.desaturate(0.2).lightness(10);
-      return {
-        horizontal: `${horizontalBorderWidth} solid ${horizontalColor.string()}`,
-        vertical: `${verticalBorderWidth} solid ${verticalColor.string()}`,
-      };
-    }
-
-    return {
-      horizontal: `${horizontalBorderWidth} solid transparent`,
-      vertical: `${verticalBorderWidth} solid transparent`,
-    };
-  }, [darkMode, isActive, color]);
+    // Active: azure. Not exported: hollow outline in the segment colour. Exported: solid fill, no edge.
+    const edge = isActive ? 'var(--nn-azure)' : (invertCutSegments || !selected ? color.string() : 'transparent');
+    return { horizontal: `1px solid ${edge}`, vertical: `1px solid ${edge}` };
+  }, [isActive, invertCutSegments, selected, color]);
 
   const backgroundColor = useMemo(() => {
-    // we use both transparency and lightness, so that segments can be visible when overlapping
-    if (invertCutSegments || !selected) return darkMode ? color.desaturate(0.3).lightness(30).alpha(0.5).string() : color.desaturate(0.3).lightness(70).alpha(0.5).string();
-    if (isActive) return darkMode ? color.saturate(0.2).lightness(60).alpha(0.7).string() : color.saturate(0.2).lightness(40).alpha(0.8).string();
-    return darkMode ? color.desaturate(0.2).lightness(50).alpha(0.7).string() : color.lightness(35).alpha(0.6).string();
-  }, [darkMode, invertCutSegments, isActive, color, selected]);
+    // Solid fill, never transparency. Hollow when the segment is not exported.
+    if (invertCutSegments || !selected) return 'transparent';
+    return color.string();
+  }, [invertCutSegments, color, selected]);
 
-  const vertBorderRadius = 5;
+  const vertBorderRadius = 'var(--nn-radius)';
 
   const title = useMemo(() => {
     const parts = [

@@ -2768,7 +2768,6 @@ function App() {
                     detectedFps={detectedFps}
                     toggleLoopSelectedSegments={toggleLoopSelectedSegments}
                     isFileOpened={isFileOpened}
-                    darkMode={darkMode}
                     outputPlaybackRate={outputPlaybackRate}
                     setOutputPlaybackRate={setOutputPlaybackRate}
                     formatTimecode={formatTimecode}
