@@ -23,6 +23,7 @@ import './i18n';
 import type { RemoteApiLegacy } from '../../main';
 
 import './main.css';
+import './theme.css';
 import './swal2.scss';
 
 

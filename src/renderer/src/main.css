@@ -9,8 +9,6 @@ https://www.radix-ui.com/docs/colors/palette-composition/understanding-the-scale
 @import '@radix-ui/colors/amber-dark.css';
 @import '@radix-ui/colors/green.css';
 @import '@radix-ui/colors/green-dark.css';
-@import '@radix-ui/colors/cyan.css';
-@import '@radix-ui/colors/cyan-dark.css';
 @import '@radix-ui/colors/blue.css';
 @import '@radix-ui/colors/blue-dark.css';
 @import '@radix-ui/colors/gray.css';
@@ -58,21 +56,20 @@ body {
 kbd {
   white-space: nowrap;
   display: inline-block;
-  padding: 3px 5px;
+  padding: 2px 5px;
+  font-family: var(--nn-font-mono);
   font-size: 11px;
-  line-height: 10px;
-  color: var(--gray-11);
+  line-height: 14px;
+  color: var(--nn-ink2);
   vertical-align: middle;
-  background-color: var(--gray-4);
-  border: solid 1px var(--gray-8);
-  border-bottom-color: var(--gray-8);
-  border-radius: 3px;
-  box-shadow: inset 0 -1px 0 var(--gray-8);
+  background-color: var(--nn-bar2);
+  border: solid 1px var(--nn-line2);
+  border-radius: var(--nn-radius);
 }
 
 code.highlighted {
-  background-color: var(--gray-7);
-  border-radius: .2em;
+  background-color: var(--nn-bar2);
+  border-radius: var(--nn-radius);
 }
 
 .hide-scrollbar::-webkit-scrollbar {
@@ -86,8 +83,8 @@ code.highlighted {
   background: transparent;
 }
 .consistent-scrollbar::-webkit-scrollbar-thumb {
-  background: var(--gray-11);
-  border-radius: .1em;
+  background: var(--nn-line3);
+  border-radius: var(--nn-radius);
 }
 
 .swal2-losslesscut-radio {
@@ -126,7 +123,7 @@ code.highlighted {
 }
 
 input:focus-visible, select:focus-visible {
-  outline: 0.1em solid var(--gray-11);
+  outline: 1px solid var(--nn-azure);
   outline-offset: 0;
 }
 

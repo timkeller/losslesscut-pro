@@ -4,14 +4,9 @@
   bottom: 0;
   padding: 1.2em;
   margin: 1em;
-  border-radius: 1em;
+  border-radius: var(--nn-radius);
   color: var(--gray-12);
-  background: var(--white-a7);
-  box-shadow: 0 0 .3em .3em var(--white-a8);
-  backdrop-filter: blur(10px);
+  background: var(--nn-bar);
+  border: 1px solid var(--nn-line2);
 }
 
-:global(.dark-theme) .value-tuner {
-  background: var(--black-a7);
-  box-shadow: 0 0 .3em .3em var(--black-a8);
-}

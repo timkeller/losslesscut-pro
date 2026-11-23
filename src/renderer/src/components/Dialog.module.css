@@ -34,13 +34,11 @@
 	max-width: 90vw;
 	max-height: 85vh;
 
-	border: .1em solid var(--black-a2);
-  background: var(--white-a11);
-  color: var(--gray-12);
-  backdrop-filter: blur(2em);
-  border-radius: .5em;
-  padding: 1.7em;
-  box-shadow: 0 0 1em .3em var(--black-a1);
+	border: 1px solid var(--nn-line2);
+  background: var(--nn-bar);
+  color: var(--nn-ink);
+  border-radius: var(--nn-radius);
+  padding: 1.25em;
 
 	&[data-state="open"] {
 		animation: contentShow 150ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -49,12 +47,6 @@
 	&[data-state="closed"] {
 		animation: contentHide 150ms cubic-bezier(0.16, 1, 0.3, 1);
 	}
-}
-
-:global(.dark-theme) .DialogContent {
-  border: .1em solid var(--white-a3);
-  background: var(--black-a4);
-  box-shadow: 0 0 1em .3em var(--black-a2);
 }
 
 .DialogContent:focus {

@@ -9,7 +9,7 @@
 .loader-box {
   max-width: 16em;
   min-width: 13em;
-  border-radius: 1.5em;
+  border-radius: var(--nn-radius);
   padding: 2.5% 1% 1.7% 1%;
   color: white;
   font-size: 14px;
@@ -17,8 +17,7 @@
   flex-direction: column;
   align-items: center;
 
-  background: var(--black-a6);
-  box-shadow: var(--black-a6) 0 0 .7em 0;
-  border: 1px solid var(--white-a5);
-  backdrop-filter: blur(7px);
+  background: var(--nn-bar);
+  color: var(--nn-ink);
+  border: 1px solid var(--nn-line2);
 }

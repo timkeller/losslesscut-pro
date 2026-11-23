@@ -2525,7 +2525,7 @@ function App() {
   const rootStyle = useMemo<CSSProperties>(() => ({ ...baseColorStyle, display: 'flex', flexDirection: 'column', height: '100vh', transition: darkModeTransition }), [baseColorStyle]);
 
   return (
-    <Theme appearance={darkMode ? 'dark' : 'light'} accentColor="cyan">
+    <Theme appearance={darkMode ? 'dark' : 'light'} accentColor="blue" grayColor="slate" radius="small">
       <MotionConfig reducedMotion={reducedMotion}>
         <AppContext value={appContext}>
           <SegColorsContext value={segColorsContext}>

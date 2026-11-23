@@ -1,0 +1,137 @@
+/*
+NowNow theme: graphite surfaces, azure as the only accent.
+Values mirror the NowNow design tokens (tailwind.css @theme and its light override).
+
+Radix Themes and Radix Colors read their own scales (--gray-*, --slate-*, --blue-*).
+We point those scales at our tokens, so existing components follow without edits.
+Custom properties resolve where they are declared, so the scale mapping is declared
+on every scope where the tokens change (root, both theme classes, Radix roots and portals).
+*/
+
+/* Tokens: light */
+:root, .light, .light-theme {
+  --nn-app: #f4f5f7;
+  --nn-panel: #ffffff;
+  --nn-bar: #eceef1;
+  --nn-bar2: #e3e6ea;
+  --nn-line: #e3e6ea;
+  --nn-line2: #d2d7de;
+  --nn-line3: #b6bdc7;
+  --nn-ink: #1b1f26;
+  --nn-ink2: #4b515c;
+  --nn-ink3: #5f6773;
+  --nn-azure: #1d5fd6;
+  --nn-on-accent: #ffffff;
+  --nn-sel: #dbe8fb;
+  --nn-done: #047857;
+  --nn-risk: #b45309;
+  --nn-danger: #b91c1c;
+  --nn-radius: 4px;
+}
+
+/* Tokens: dark */
+.dark, .dark-theme {
+  --nn-app: #0d0f12;
+  --nn-panel: #121419;
+  --nn-bar: #16181d;
+  --nn-bar2: #1a1d23;
+  --nn-line: #23262d;
+  --nn-line2: #2c313a;
+  --nn-line3: #3d434e;
+  --nn-ink: #e7e9ee;
+  --nn-ink2: #9aa1ad;
+  --nn-ink3: #80868f;
+  --nn-azure: #4c9aff;
+  --nn-on-accent: #08111f;
+  --nn-sel: #1b2c44;
+  --nn-done: #08f094;
+  --nn-risk: #f5a623;
+  --nn-danger: #ef4444;
+}
+
+/* Scale mapping */
+:root, .light, .light-theme, .dark, .dark-theme, .radix-themes, [data-gray-color], [data-accent-color] {
+  --nn-gray-1: var(--nn-app);
+  --nn-gray-2: var(--nn-panel);
+  --nn-gray-3: var(--nn-bar);
+  --nn-gray-4: var(--nn-bar2);
+  --nn-gray-5: color-mix(in srgb, var(--nn-bar2) 50%, var(--nn-line2));
+  --nn-gray-6: var(--nn-line2);
+  --nn-gray-7: var(--nn-line3);
+  --nn-gray-8: color-mix(in srgb, var(--nn-line3) 60%, var(--nn-ink3));
+  --nn-gray-9: color-mix(in srgb, var(--nn-line3) 25%, var(--nn-ink3));
+  --nn-gray-10: var(--nn-ink3);
+  --nn-gray-11: var(--nn-ink2);
+  --nn-gray-12: var(--nn-ink);
+
+  --gray-1: var(--nn-gray-1); --slate-1: var(--nn-gray-1);
+  --gray-2: var(--nn-gray-2); --slate-2: var(--nn-gray-2);
+  --gray-3: var(--nn-gray-3); --slate-3: var(--nn-gray-3);
+  --gray-4: var(--nn-gray-4); --slate-4: var(--nn-gray-4);
+  --gray-5: var(--nn-gray-5); --slate-5: var(--nn-gray-5);
+  --gray-6: var(--nn-gray-6); --slate-6: var(--nn-gray-6);
+  --gray-7: var(--nn-gray-7); --slate-7: var(--nn-gray-7);
+  --gray-8: var(--nn-gray-8); --slate-8: var(--nn-gray-8);
+  --gray-9: var(--nn-gray-9); --slate-9: var(--nn-gray-9);
+  --gray-10: var(--nn-gray-10); --slate-10: var(--nn-gray-10);
+  --gray-11: var(--nn-gray-11); --slate-11: var(--nn-gray-11);
+  --gray-12: var(--nn-gray-12); --slate-12: var(--nn-gray-12);
+
+  --gray-a1: color-mix(in srgb, var(--nn-ink) 2%, transparent); --slate-a1: var(--gray-a1);
+  --gray-a2: color-mix(in srgb, var(--nn-ink) 4%, transparent); --slate-a2: var(--gray-a2);
+  --gray-a3: color-mix(in srgb, var(--nn-ink) 7%, transparent); --slate-a3: var(--gray-a3);
+  --gray-a4: color-mix(in srgb, var(--nn-ink) 10%, transparent); --slate-a4: var(--gray-a4);
+  --gray-a5: color-mix(in srgb, var(--nn-ink) 13%, transparent); --slate-a5: var(--gray-a5);
+  --gray-a6: color-mix(in srgb, var(--nn-ink) 16%, transparent); --slate-a6: var(--gray-a6);
+  --gray-a7: color-mix(in srgb, var(--nn-ink) 22%, transparent); --slate-a7: var(--gray-a7);
+  --gray-a8: color-mix(in srgb, var(--nn-ink) 30%, transparent); --slate-a8: var(--gray-a8);
+  --gray-a9: color-mix(in srgb, var(--nn-ink) 42%, transparent); --slate-a9: var(--gray-a9);
+  --gray-a10: color-mix(in srgb, var(--nn-ink) 50%, transparent); --slate-a10: var(--gray-a10);
+  --gray-a11: color-mix(in srgb, var(--nn-ink) 62%, transparent); --slate-a11: var(--gray-a11);
+  --gray-a12: color-mix(in srgb, var(--nn-ink) 90%, transparent); --slate-a12: var(--gray-a12);
+
+  /* Accent: Radix "blue" becomes NowNow azure */
+  --blue-1: color-mix(in srgb, var(--nn-azure) 4%, var(--nn-app));
+  --blue-2: color-mix(in srgb, var(--nn-azure) 8%, var(--nn-app));
+  --blue-3: var(--nn-sel);
+  --blue-4: color-mix(in srgb, var(--nn-azure) 20%, var(--nn-app));
+  --blue-5: color-mix(in srgb, var(--nn-azure) 26%, var(--nn-app));
+  --blue-6: color-mix(in srgb, var(--nn-azure) 34%, var(--nn-app));
+  --blue-7: color-mix(in srgb, var(--nn-azure) 46%, var(--nn-app));
+  --blue-8: color-mix(in srgb, var(--nn-azure) 62%, var(--nn-app));
+  --blue-9: var(--nn-azure);
+  --blue-10: color-mix(in srgb, var(--nn-azure) 88%, var(--nn-ink));
+  --blue-11: var(--nn-azure);
+  --blue-12: color-mix(in srgb, var(--nn-azure) 35%, var(--nn-ink));
+  --blue-a1: color-mix(in srgb, var(--nn-azure) 3%, transparent);
+  --blue-a2: color-mix(in srgb, var(--nn-azure) 6%, transparent);
+  --blue-a3: color-mix(in srgb, var(--nn-azure) 12%, transparent);
+  --blue-a4: color-mix(in srgb, var(--nn-azure) 18%, transparent);
+  --blue-a5: color-mix(in srgb, var(--nn-azure) 24%, transparent);
+  --blue-a6: color-mix(in srgb, var(--nn-azure) 32%, transparent);
+  --blue-a7: color-mix(in srgb, var(--nn-azure) 44%, transparent);
+  --blue-a8: color-mix(in srgb, var(--nn-azure) 60%, transparent);
+  --blue-a9: var(--nn-azure);
+  --blue-a10: color-mix(in srgb, var(--nn-azure) 90%, transparent);
+  --blue-a11: var(--nn-azure);
+  --blue-a12: color-mix(in srgb, var(--nn-azure) 35%, var(--nn-ink));
+  --blue-contrast: var(--nn-on-accent);
+  --blue-surface: color-mix(in srgb, var(--nn-azure) 8%, var(--nn-panel));
+  --blue-indicator: var(--nn-azure);
+  --blue-track: var(--nn-azure);
+
+  --color-background: var(--nn-app);
+  --color-panel-solid: var(--nn-bar);
+  --color-surface: var(--nn-app);
+}
+
+/* 4px corners, as NowNow */
+[data-radius] {
+  --radius-1: 2px;
+  --radius-2: 3px;
+  --radius-3: var(--nn-radius);
+  --radius-4: var(--nn-radius);
+  --radius-5: var(--nn-radius);
+  --radius-6: var(--nn-radius);
+  --radius-full: var(--nn-radius);
+}
