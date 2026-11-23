@@ -26,7 +26,7 @@ on every scope where the tokens change (root, both theme classes, Radix roots an
   --nn-done: #047857;
   --nn-risk: #b45309;
   --nn-danger: #b91c1c;
-  --nn-radius: 4px;
+  --nn-radius: 0;
 }
 
 /* Tokens: dark */
@@ -125,10 +125,10 @@ on every scope where the tokens change (root, both theme classes, Radix roots an
   --color-surface: var(--nn-app);
 }
 
-/* 4px corners, as NowNow */
+/* Square corners everywhere */
 [data-radius] {
-  --radius-1: 2px;
-  --radius-2: 3px;
+  --radius-1: 0;
+  --radius-2: 0;
   --radius-3: var(--nn-radius);
   --radius-4: var(--nn-radius);
   --radius-5: var(--nn-radius);

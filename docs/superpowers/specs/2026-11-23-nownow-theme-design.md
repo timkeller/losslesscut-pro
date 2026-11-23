@@ -15,7 +15,7 @@ and the `@theme` tokens in `~/coding/forge/nownow/tailwind.css`.
 - Inter (variable) for all UI text, with `tnum`, `zero`, `case`, `cv05`.
   JetBrains Mono for timecodes, codes and paths.
 - Text sizes 11, 12 and 13px only below a title, on a 20px line box. Three text greys.
-- Corner radius 4px everywhere, as in NowNow. Solid 1px hairlines only.
+- Square corners (0px) everywhere. Solid 1px hairlines only.
 - One icon set: Heroicons outline (`react-icons/hi2`). Replace Font Awesome,
   Ionicons, Material, Game Icons and Feather.
 - Remove the playful parts:
@@ -48,12 +48,12 @@ and the `@theme` tokens in `~/coding/forge/nownow/tailwind.css`.
 
 ## Decisions
 
-- Corners: 4px (Tim picked mockup A over square corners).
+- Corners: 0px. Tim first picked 4px (mockup A), then chose square after seeing it in the app.
 - Theme source: copy the NowNow token values into `src/renderer/src/theme.css`
   as CSS variables, dark on `:root`, light under the app's light-mode class.
   Map Radix's `--gray-*` and accent scales onto them, so existing components pick
   them up without edits.
-- Radix `<Theme>`: `accentColor="blue"`, `radius="small"`, then override the
+- Radix `<Theme>`: `accentColor="blue"`, `radius="none"`, then override the
   accent to azure in `theme.css`.
 - Fonts: `@fontsource-variable/inter` and `@fontsource/jetbrains-mono`, bundled.
   Remove `@fontsource/open-sans`. The app works offline, so no web fonts.
