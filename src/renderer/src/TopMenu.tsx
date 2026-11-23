@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { memo, useCallback, useEffect, useRef } from 'react';
-import { HiOutlineCog6Tooth, HiOutlineFolder, HiOutlineFunnel, HiOutlineListBullet, HiOutlineLockClosed, HiOutlineLockOpen, HiOutlineMoon, HiOutlinePlay, HiOutlineSun } from 'react-icons/hi2';
+import { HiOutlineCog6Tooth, HiOutlineFolderArrowDown, HiOutlineFunnel, HiOutlineListBullet, HiOutlineLockClosed, HiOutlineLockOpen, HiOutlineMoon, HiOutlinePlay, HiOutlineSun } from 'react-icons/hi2';
 import { useTranslation } from 'react-i18next';
 import ToolButton, { ToolGroup } from './components/ToolButton';
 
@@ -11,6 +11,7 @@ import useUserSettings from './hooks/useUserSettings';
 import useActionTitle from './hooks/useActionTitle';
 import styles from './TopMenu.module.css';
 import OutDirSelector from './components/OutDirSelector';
+import { basename } from './util/path';
 
 
 const { stat } = window.require('node:fs/promises');
@@ -93,8 +94,8 @@ function TopMenu({
       <div style={{ flexGrow: 1 }} />
 
       <OutDirSelector>
-        <ToolButton ref={workingDirButtonRef} boxed icon={HiOutlineFolder} title={customOutDir ?? t('Working dir unset')} active={customOutDir != null}>
-          {t(customOutDir ? 'Working dir set' : 'Working dir unset')}
+        <ToolButton ref={workingDirButtonRef} boxed icon={HiOutlineFolderArrowDown} style={{ maxWidth: 200 }} title={`${t('Output folder')}: ${customOutDir ?? t('Same directory as input file')}`}>
+          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{customOutDir ? basename(customOutDir) : t('Source folder')}</span>
         </ToolButton>
       </OutDirSelector>
 

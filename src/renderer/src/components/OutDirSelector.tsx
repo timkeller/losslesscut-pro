@@ -41,7 +41,7 @@ export default function OutDirSelector({ children }: { children: React.ReactNode
         <Dialog.Overlay />
 
         <Dialog.Content aria-describedby={undefined}>
-          <Dialog.Title>{t('Working directory')}</Dialog.Title>
+          <Dialog.Title>{t('Output folder')}</Dialog.Title>
           <Dialog.Description>{t('This is where working files and exported files are stored.')}</Dialog.Description>
 
           <Select style={{ width: '100%' }} value={customOutDir ?? ''} onChange={handleChange}>

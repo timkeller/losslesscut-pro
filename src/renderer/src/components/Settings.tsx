@@ -237,7 +237,7 @@ function Settings({
 
         <Row>
           <KeyCell>
-            {t('Working directory')}<br />
+            {t('Output folder')}<br />
             <div style={detailsStyle}>
               {t('This is where working files and exported files are stored.')}
             </div>
