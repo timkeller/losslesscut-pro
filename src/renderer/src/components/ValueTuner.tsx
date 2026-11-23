@@ -56,7 +56,7 @@ function ValueTuner({ title, value, setValue, onFinished, resolution, decimals, 
     <div className={styles['value-tuner']}>
       <div style={{ display: 'flex', alignItems: 'center', flexBasis: 400, marginBottom: '.3em' }}>
         <div>{title}</div>
-        <div style={{ marginLeft: '.6em', fontSize: '1.3em', marginRight: '.5em', fontFamily: 'monospace', width: '5.5em' }}>{value.toFixed(decimals)}</div>
+        <div style={{ marginLeft: '.6em', fontSize: '1.3em', marginRight: '.5em', fontFamily: 'var(--nn-font-mono)', width: '5.5em' }}>{value.toFixed(decimals)}</div>
         <Switch checked={isZoomed} onCheckedChange={toggleZoom} style={{ flexShrink: 0 }} /><span style={{ marginLeft: '.3em' }}>{t('Precise')}</span>
       </div>
 

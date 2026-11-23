@@ -246,7 +246,7 @@ const CutTimeInput = memo(({ disabled, darkMode, cutTime, setCutTime, startTimeO
     marginLeft: isStart ? 0 : 5,
     marginRight: isStart ? 5 : 0,
     boxSizing: 'border-box',
-    fontFamily: 'monospace',
+    fontFamily: 'var(--nn-font-mono)',
     letterSpacing: '-.05em',
     width: 94,
     outline: 'none',
@@ -614,7 +614,7 @@ function BottomBar({
         <div style={{ flexGrow: 1 }} />
 
         <div style={timeWrapperStyle}>
-          <div style={{ fontFamily: 'monospace', letterSpacing: '-0.08em', pointerEvents: 'auto' }}>
+          <div style={{ fontFamily: 'var(--nn-font-mono)', letterSpacing: '-0.08em', pointerEvents: 'auto' }}>
             {formatTimecode({ seconds: displayTime })}
             <span style={{ display: 'inline-block', minWidth: '3.5em', marginLeft: '.5em' }}>
               {displayTimeFrameCount ?? 0}<span style={{ opacity: 0.5, userSelect: 'none' }}>f</span>

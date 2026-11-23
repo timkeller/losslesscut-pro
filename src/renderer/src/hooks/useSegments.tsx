@@ -273,7 +273,7 @@ function useSegments({ filePath, workingRef, setWorking, setProgress, videoStrea
               const id = `parameter-${key}`;
               return (
                 <div key={key} style={{ marginBottom: '.5em' }}>
-                  <label htmlFor={id} style={{ display: 'block', fontFamily: 'monospace', marginBottom: '.3em' }}>{getLabel(dialogType, parameter) || key}</label>
+                  <label htmlFor={id} style={{ display: 'block', fontFamily: 'var(--nn-font-mono)', marginBottom: '.3em' }}>{getLabel(dialogType, parameter) || key}</label>
                   <TextInput
                     id={id}
                     ref={i === 0 ? firstInputRef : undefined}

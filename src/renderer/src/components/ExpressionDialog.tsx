@@ -75,7 +75,7 @@ const ExpressionDialog = forwardRef<HTMLDivElement, Props>(({ onSubmit, examples
           placeholder={t('Enter JavaScript expression')}
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          style={{ margin: '1em 0', padding: '1em', width: '100%', boxSizing: 'border-box', fontFamily: 'monospace' }}
+          style={{ margin: '1em 0', padding: '1em', width: '100%', boxSizing: 'border-box', fontFamily: 'var(--nn-font-mono)' }}
         />
 
         {error != null && (

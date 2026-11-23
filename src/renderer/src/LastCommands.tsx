@@ -31,7 +31,7 @@ function LastCommands({ visible, onTogglePress, ffmpegCommandLog, setFfmpegComma
 
               {sortBy(ffmpegCommandLog, (l) => -l.time.getTime()).map(({ command, time }, i) => (
                 // eslint-disable-next-line react/no-array-index-key
-                <div key={i} style={{ whiteSpace: 'pre', padding: '.3em 0', fontFamily: 'monospace', overflow: 'scroll' }}>
+                <div key={i} style={{ whiteSpace: 'pre', padding: '.3em 0', fontFamily: 'var(--nn-font-mono)', overflow: 'scroll' }}>
                   <CopyClipboardButton text={command} style={{ marginRight: '.5em', verticalAlign: 'middle' }} />
                   <span style={{ opacity: 0.5, marginRight: '.5em' }}>{DateTime.fromJSDate(time).toLocaleString(DateTime.TIME_WITH_SECONDS)}</span>
                   {command}

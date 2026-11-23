@@ -19,9 +19,24 @@ https://www.radix-ui.com/docs/colors/palette-composition/understanding-the-scale
 @import '@radix-ui/colors/white-alpha.css';
 
 
+:root {
+  --nn-font-sans: 'Inter Variable', 'Noto Sans', sans-serif;
+  --nn-font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+}
+
+/* Radix Themes sets its own font stack on .radix-themes */
+.radix-themes {
+  --default-font-family: var(--nn-font-sans);
+  --code-font-family: var(--nn-font-mono);
+  --default-font-size: 13px;
+  --default-line-height: 20px;
+}
+
 html {
-  font-family: 'Open Sans', 'Noto Sans SemiCondensed', 'Noto Sans', sans-serif;
-  font-size: 16px;
+  font-family: var(--nn-font-sans);
+  font-size: 13px;
+  font-feature-settings: 'case', 'cv05', 'tnum', 'zero';
+  font-optical-sizing: auto;
   overflow: hidden;
 }
 
