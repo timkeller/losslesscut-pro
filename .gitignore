@@ -22,3 +22,9 @@ node_modules
 /common-ts-dist
 
 tsconfig.*.tsbuildinfo
+
+# Local tool state
+/.superpowers/
+/.claude/worktrees/
+/.playwright-mcp/
+

@@ -1,5 +1,9 @@
 # Agent instructions
 
+## This fork
+
+This is `timkeller/losslesscut-pro`, a restyled fork of `mifi/lossless-cut` (`upstream`). Merge `upstream/master` to pick up upstream changes. The roadmap is in Obsidian Hearth: `Projects/losslesscut-pro/losslesscut-pro - Roadmap.md`. The session handoff log is `WORKLOG.md`.
+
 ## Commits
 
 If a commit changes user-visible behaviour (a fix, feature, or behaviour change a user would notice), add a `Changelog:` line to the end of the commit message (e.g. with the other trailers), describing the impact for users in one line. Omit it for internal changes (refactors, tests, CI, dependency bumps).
