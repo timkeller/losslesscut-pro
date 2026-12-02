@@ -1,4 +1,4 @@
-# NowNow Theme Implementation Plan
+# losslesscut-pro Theme Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -8,7 +8,7 @@
 
 **Tech Stack:** Electron + React 19, Radix UI Themes 3 and Radix Colors 3, SweetAlert2 (SCSS), react-icons 5, Vitest, oxlint, electron-vite.
 
-**Spec:** `docs/superpowers/specs/2026-11-23-nownow-theme-design.md`
+**Spec:** `docs/superpowers/specs/2026-11-23-losslesscut-pro-theme-design.md`
 
 ## Global Constraints
 

@@ -1,4 +1,4 @@
-# NowNow theme for LosslessCut — design
+# losslesscut-pro theme — design
 
 ## Intent
 
